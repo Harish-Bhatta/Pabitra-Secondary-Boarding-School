@@ -38,10 +38,10 @@
   /* soft first-paint placeholder, replaced as soon as the page behind it is ready */
   .pg::before{content:"";position:absolute;inset:0;background:var(--bg)}
   /* the one shared header: above the pages, never slides sideways */
-  #hdr{position:fixed;top:0;left:0;width:100%;height:var(--hh,56px);border:0;z-index:5;background:transparent;color-scheme:light dark;
-    transform:translate3d(0,0,0);will-change:transform;opacity:0;pointer-events:none}
-  #hdr.on{opacity:1}
-  #hdr.off{opacity:0}
+  #hdr{position:fixed;top:0;left:0;width:100%;height:var(--hh,60px);border:0;z-index:5;background:transparent;color-scheme:light dark;
+    transform:translateZ(0);opacity:0;pointer-events:none;transition:opacity .15s ease}
+  #hdr.on{opacity:1;pointer-events:auto}
+  #hdr.off{opacity:0;pointer-events:none}
 </style>
 <link rel="stylesheet" href="assets/shared/no-scrollbar.css">
 </head>
@@ -76,8 +76,28 @@
     f.setAttribute('allow','clipboard-write; clipboard-read; web-share; fullscreen; camera; microphone; geolocation');
     f.setAttribute('allowfullscreen','');
     f.src=FILES[name]+(hash||'');
-    f.addEventListener('load',function(){ready[name]=true;pushAll(); if(ORDER[cur]===name){watchHeader();syncHeader();} setTimeout(function(){ if(ORDER[cur]===name){watchHeader();syncHeader();} },700); });
-    secs[name].appendChild(f); frames[name]=f; return f;
+    f.addEventListener('load',function(){
+      /* a page whose stylesheet / script did not arrive is loaded again (twice at most) instead of staying broken */
+      if(!healthy(f) && (tries[name]=(tries[name]||0)+1)<=2){ setTimeout(function(){ reloadFrame(name); },350); return; }
+      clearTimeout(dog[name]); ready[name]=true; pushAll();
+      if(ORDER[cur]===name){watchHeader();syncHeader();} setTimeout(function(){ if(ORDER[cur]===name){watchHeader();syncHeader();} },700);
+    });
+    secs[name].appendChild(f); frames[name]=f; guard(name); return f;
+  }
+  var tries={}, dog={};
+  function healthy(f){
+    try{ var d=f.contentDocument, w=f.contentWindow; if(!d||!d.body||!d.body.children.length) return false;
+      var v=w.getComputedStyle(d.documentElement).getPropertyValue('--primary'); return !!(v&&v.trim()); }catch(e){ return true; }
+  }
+  function reloadFrame(name){
+    var f=frames[name]; if(!f) return; ready[name]=false;
+    try{ f.contentWindow.location.replace(FILES[name]+'?r='+Date.now()); }catch(e){ f.src=FILES[name]+'?r='+Date.now(); }
+    guard(name);
+  }
+  /* watchdog: a page that has not finished loading after 10 s is asked again (twice at most) */
+  function guard(name){
+    clearTimeout(dog[name]);
+    dog[name]=setTimeout(function(){ if(!ready[name] && (tries[name]=(tries[name]||0)+1)<=2) reloadFrame(name); },10000);
   }
   function loadRest(first){
     var rest=ORDER.filter(function(n){return n!==first;}), k=0;
@@ -95,33 +115,28 @@
   }
 
   /* ---- shared header: pinned while pages slide, follows the finger while scrolling ---- */
-  var H=66, drag=null, hdrObs=null, hdrRaf=0;
-  /* each page's own header is kept invisible (and only shown while one of its menus/panels is open); the shared one replaces it */
+  var H=66, drag=null, hdrObs=null, hdrRaf=0, synced=false, shared=false;
+  /* The shared header is always the visible one (constant, never moves). Each page's own header stays invisible,
+     except while one of that page's popups is open (then the shared one steps aside so the popup is not covered). */
   function pushHdr(i){
     var f=frames[ORDER[i]]; if(!f) return;
-    try{ f.contentDocument.documentElement.classList.toggle('psbs-swiping',swiping&&hdrReady); }catch(e){}
+    try{ f.contentDocument.documentElement.classList.toggle('psbs-swiping',shared); }catch(e){}
   }
   function pushAll(){ for(var i=0;i<ORDER.length;i++) pushHdr(i); }
-  /* while pages slide sideways the pinned shared header is shown (at the same height the page's own header has); otherwise the page's own header is used */
-  var swiping=false;
-  function hdrOffset(){
-    var f=frames[ORDER[idx()]], v=0;
-    try{ v=f.contentWindow.PSBS_hy?f.contentWindow.PSBS_hy():0; }catch(e){}
-    return v;
-  }
-  function setSwiping(v){
-    v=!!v&&hdrReady; if(v){ hdrF.style.transform='translate3d(0,'+hdrOffset().toFixed(1)+'px,0)'; }
-    if(v===swiping) return; swiping=v; hdrF.classList.toggle('on',v); pushAll();
+  function setShared(){
+    var v=!!(hdrReady&&synced&&!locks[ORDER[cur]]);
+    if(v===shared) return; shared=v; hdrF.classList.toggle('on',v); pushAll();
   }
   function syncHeader(){
     hdrRaf=0; if(!hdrWin) return;
     try{
       var f=frames[ORDER[cur]], el=f&&f.contentDocument&&f.contentDocument.querySelector('.header');
-      if(el&&hdrWin.PSBS_hdrSet) hdrWin.PSBS_hdrSet(el.innerHTML);
+      if(el&&hdrWin.PSBS_hdrSet&&el.children.length){ hdrWin.PSBS_hdrSet(el.innerHTML); synced=true; }
     }catch(e){}
+    setShared();
   }
   function queueSync(){ if(!hdrRaf) hdrRaf=requestAnimationFrame(syncHeader); }
-  /* the shared header is a live copy of the visible page's header (menu button, search, profile picture, notice count...) */
+  /* the shared header is a live copy of the visible page's header (profile picture, ...) */
   function watchHeader(){
     if(hdrObs){ hdrObs.disconnect(); hdrObs=null; }
     try{
@@ -155,19 +170,18 @@
     clearTimeout(vT);
     if(vBusy()){ vSet(true); vT=setTimeout(vCheck,60); } else vSet(false);
   }
-  function applyLock(){ var l=!!locks[ORDER[cur]]; pager.classList.toggle('locked',l); hdrF.classList.toggle('off',l); }
+  function applyLock(){ var l=!!locks[ORDER[cur]]; pager.classList.toggle('locked',l); hdrF.classList.toggle('off',l); setShared(); }
   function syncUrl(){
     var name=ORDER[idx()], h=name==='home'?'':'#'+name;
     try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}
   }
   pager.addEventListener('scroll',function(){
     if(!raf) raf=requestAnimationFrame(paint);
-    var w0=W||width(), off=pager.scrollLeft%w0; if(off>.5&&w0-off>.5) setSwiping(true);
     /* start loading everything the moment the person starts to swipe, so the next page is never empty */
     ORDER.forEach(function(n){ if(!frames[n]) load(n); });
-    clearTimeout(settleT); settleT=setTimeout(function(){programmatic=false;syncUrl();setSwiping(false);},120);
+    clearTimeout(settleT); settleT=setTimeout(function(){programmatic=false;syncUrl();},120);
   },{passive:true});
-  if('onscrollend' in window) pager.addEventListener('scrollend',function(){programmatic=false;syncUrl();setSwiping(false);});
+  if('onscrollend' in window) pager.addEventListener('scrollend',function(){programmatic=false;syncUrl();});
 
   /* ---- moving between pages (menus, links, hash) ---- */
   function go(name,hash){
@@ -195,8 +209,8 @@
   var themeSig='', onceKeys={};
   window.PSBS_SHELL={
     go:go,
-    hdrH:function(v){ H=v; document.documentElement.style.setProperty('--hh',(v-10)+'px'); },
-    hdrReady:function(){ hdrReady=true; hdrWin=hdrF.contentWindow; pushAll(); watchHeader(); syncHeader(); },
+    hdrH:function(v){ if(v-10>30) { H=v; document.documentElement.style.setProperty('--hh',(v-10)+'px'); } },
+    hdrReady:function(){ hdrReady=true; hdrWin=hdrF.contentWindow; watchHeader(); syncHeader(); },
     /* tap on the shared header -> click the same button in the visible page's real header */
     hclick:function(path){
       try{

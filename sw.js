@@ -9,7 +9,7 @@
 
    When you publish a new version of the site, change VERSION below so visitors pick it up.
    ===================================================================== */
-const VERSION = 'v22-2026-12-02-header-lockstep';
+const VERSION = 'v26-2026-12-02-fixed-header';
 const SHELL = 'psbs-shell-' + VERSION;      // pages, styles, scripts (replaced on every new VERSION)
 const RUNTIME = 'psbs-runtime-v1';          // libraries and fonts from CDNs
 const DATA = 'psbs-data-v1';                // last good Supabase table reads
@@ -51,6 +51,7 @@ const PRECACHE = [
   "assets/shared/psbs-pager-child.js",
   "assets/shared/psbs-editname-cancel.css",
   "assets/shared/psbs-nav-unify.css",
+  "assets/shared/psbs-header.css",
   "assets/shared/psbs-shared-polish.css",
   "icon-192.png",
   "icon-512.png",
@@ -125,6 +126,18 @@ async function staleWhileRevalidate(event, cacheName) {
   return (await net) || Response.error();
 }
 
+/* styles and scripts of the site: served from the copy stored for THIS version (stored together at install, so a page and its
+   styles/scripts always match - no half-old, half-new pages). A file that is missing is fetched once and stored. */
+async function assetStrategy(event) {
+  const req = event.request, cache = await caches.open(SHELL);
+  const hit = await cache.match(req, { ignoreSearch: true });
+  if (hit) return hit;
+  let res = null;
+  try { res = await fetch(req); } catch (e) { res = null; }
+  if (res && res.ok) event.waitUntil(cache.put(new Request(new URL(req.url).pathname), res.clone()));
+  return res || Response.error();
+}
+
 /* libraries and fonts from CDNs: fetched with CORS so they are stored at their real size, not as 7 MB "opaque" entries */
 async function cdnStrategy(event) {
   const req = event.request, cache = await caches.open(RUNTIME);
@@ -187,7 +200,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin === self.location.origin) {
     if (isAdmin(url)) return;                                         // admin pages and their files: network only
     if (req.mode === 'navigate') { event.respondWith(pageStrategy(req)); return; }
-    if (/\.(css|js)$/i.test(url.pathname) || /manifest\.webmanifest$/i.test(url.pathname)) { event.respondWith(staleWhileRevalidate(event, SHELL)); return; }
+    if (/\.(css|js)$/i.test(url.pathname)) { event.respondWith(assetStrategy(event)); return; }
+    if (/manifest\.webmanifest$/i.test(url.pathname)) { event.respondWith(staleWhileRevalidate(event, SHELL)); return; }
     if (/\.(png|jpe?g|webp|svg|ico|gif|woff2?)$/i.test(url.pathname)) { event.respondWith(imageStrategy(event)); return; }
     return;
   }

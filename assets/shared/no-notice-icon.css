@@ -1,0 +1,5 @@
+/* The bell / notice icon is removed from the header (Notices is now its own swipe page).
+   The elements stay in the markup so the page scripts keep working; they are just not shown. */
+html body .header .notice-wrap,
+html body .header .notice-btn,
+html body .header .notice-badge{display:none !important}

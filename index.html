@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
+<title>Pabitra Secondary Boarding School</title>
+<meta name="description" content="Pabitra Secondary Boarding School - Quality Education since 2040 B.S. Official portal with notices, gallery and school calendar." />
+<meta name="theme-color" content="#f39c12" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://psbs.edu.np/" />
+<meta property="og:title" content="Pabitra Secondary Boarding School" />
+<meta property="og:description" content="Quality Education since 2040 B.S. - School portal with notices and gallery." />
+<meta property="og:image" content="https://ikeexzsjsksyhdfflwqe.supabase.co/storage/v1/object/public/images/site/school" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://psbs.edu.np/" />
+<link rel="icon" href="https://ikeexzsjsksyhdfflwqe.supabase.co/storage/v1/object/public/images/site/logo" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://ikeexzsjsksyhdfflwqe.supabase.co" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"Pabitra Secondary Boarding School","url":"https://psbs.edu.np/","logo":"https://ikeexzsjsksyhdfflwqe.supabase.co/storage/v1/object/public/images/site/logo","foundingDate":"1983","address":{"@type":"PostalAddress","addressRegion":"Doti","addressCountry":"NP"}}</script>
+<style>
+  :root{--bg:#f6f1e7;--dot:rgba(30,30,40,.28);--dot-on:#f39c12;--pill:rgba(255,255,255,.82);--pill-b:rgba(0,0,0,.06)}
+  html.dark{--bg:#0f1220;--dot:rgba(255,255,255,.3);--pill:rgba(24,28,48,.82);--pill-b:rgba(255,255,255,.08)}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+  /* the pager: the browser itself scrolls and snaps it, exactly like the quick-action cards */
+  #pager{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;background:var(--bg)}
+  #pager::-webkit-scrollbar{display:none}
+  #pager.locked,#pager.vlock{overflow-x:hidden}
+  .pg{flex:0 0 100%;width:100%;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;contain:layout paint size}
+  .pg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg);
+    transform:translate3d(0,0,0);backface-visibility:hidden}
+  /* soft first-paint placeholder, replaced as soon as the page behind it is ready */
+  .pg::before{content:"";position:absolute;inset:0;background:var(--bg)}
+  /* the one shared header: above the pages, never slides sideways */
+  #hdr{position:fixed;top:0;left:0;width:100%;height:var(--hh,56px);border:0;z-index:5;background:transparent;color-scheme:light dark;
+    transform:translate3d(0,0,0);will-change:transform;opacity:0;pointer-events:none}
+  #hdr.on{opacity:1}
+  #hdr.off{opacity:0}
+</style>
+<link rel="stylesheet" href="assets/shared/no-scrollbar.css">
+</head>
+<body>
+<div id="pager" aria-live="off">
+  <section class="pg" data-page="notice" aria-label="Notices"></section>
+  <section class="pg" data-page="home" aria-label="Home"></section>
+  <section class="pg" data-page="gallery" aria-label="Gallery"></section>
+  <section class="pg" data-page="calendar" aria-label="Calendar"></section>
+</div>
+<iframe id="hdr" src="header.html" title="Header" tabindex="-1"></iframe>
+<noscript><p style="padding:24px;font-family:sans-serif">Please enable JavaScript, or open <a href="notice.html?standalone=1">Notices</a>, <a href="home.html?standalone=1">Home</a>, <a href="gallery.html?standalone=1">Gallery</a> or <a href="calendar.html?standalone=1">Calendar</a>.</p></noscript>
+<script>
+(function(){
+  var ORDER=['notice','home','gallery','calendar'], LAST=ORDER.length-1;
+  var TITLES={notice:'Notices · Pabitra Secondary Boarding School',home:'Pabitra Secondary Boarding School',gallery:'Gallery · Pabitra Secondary Boarding School',calendar:'School Calendar · Pabitra Secondary Boarding School'};
+  var FILES={notice:'notice.html',home:'home.html',gallery:'gallery.html',calendar:'calendar.html'};
+  var pager=document.getElementById('pager'), hdrF=document.getElementById('hdr'), hdrReady=false, hdrWin=null;
+  var secs={}, frames={}, ready={}, locks={}, cur=0, prev=-1, W=0, raf=0, settleT=0, programmatic=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ORDER.forEach(function(n,i){secs[n]=pager.children[i];});
+
+  function pageFromHash(){var h=(location.hash||'').replace('#','').split('/')[0].toLowerCase();return ORDER.indexOf(h)>=0?h:'home';}
+  function width(){return pager.clientWidth||window.innerWidth;}
+  function idx(){return Math.max(0,Math.min(LAST,Math.round(pager.scrollLeft/(W||width()))));}
+
+  /* ---- loading: the page you open first, then the other two quietly in the background ---- */
+  function load(name,hash){
+    if(frames[name]) return frames[name];
+    var f=document.createElement('iframe');
+    f.title=name.charAt(0).toUpperCase()+name.slice(1);
+    f.setAttribute('allow','clipboard-write; clipboard-read; web-share; fullscreen; camera; microphone; geolocation');
+    f.setAttribute('allowfullscreen','');
+    f.src=FILES[name]+(hash||'');
+    f.addEventListener('load',function(){ready[name]=true;pushAll(); if(ORDER[cur]===name){watchHeader();syncHeader();} setTimeout(function(){ if(ORDER[cur]===name){watchHeader();syncHeader();} },700); });
+    secs[name].appendChild(f); frames[name]=f; return f;
+  }
+  function loadRest(first){
+    var rest=ORDER.filter(function(n){return n!==first;}), k=0;
+    function next(){
+      if(k>=rest.length) return;
+      var n=rest[k++], f=load(n);
+      var go=function(){ (window.requestIdleCallback||function(c){setTimeout(c,350)})(next,{timeout:1500}); };
+      f.addEventListener('load',go,{once:true});
+      setTimeout(go,6000);   /* never wait forever on a slow page */
+    }
+    var first_f=frames[first];
+    var start=function(){setTimeout(next,250);};
+    if(first_f&&!ready[first]) first_f.addEventListener('load',start,{once:true}); else start();
+    setTimeout(function(){ if(k===0) next(); },5000);
+  }
+
+  /* ---- shared header: pinned while pages slide, follows the finger while scrolling ---- */
+  var H=66, drag=null, hdrObs=null, hdrRaf=0;
+  /* each page's own header is kept invisible (and only shown while one of its menus/panels is open); the shared one replaces it */
+  function pushHdr(i){
+    var f=frames[ORDER[i]]; if(!f) return;
+    try{ f.contentDocument.documentElement.classList.toggle('psbs-swiping',swiping&&hdrReady); }catch(e){}
+  }
+  function pushAll(){ for(var i=0;i<ORDER.length;i++) pushHdr(i); }
+  /* while pages slide sideways the pinned shared header is shown (at the same height the page's own header has); otherwise the page's own header is used */
+  var swiping=false;
+  function hdrOffset(){
+    var f=frames[ORDER[idx()]], v=0;
+    try{ v=f.contentWindow.PSBS_hy?f.contentWindow.PSBS_hy():0; }catch(e){}
+    return v;
+  }
+  function setSwiping(v){
+    v=!!v&&hdrReady; if(v){ hdrF.style.transform='translate3d(0,'+hdrOffset().toFixed(1)+'px,0)'; }
+    if(v===swiping) return; swiping=v; hdrF.classList.toggle('on',v); pushAll();
+  }
+  function syncHeader(){
+    hdrRaf=0; if(!hdrWin) return;
+    try{
+      var f=frames[ORDER[cur]], el=f&&f.contentDocument&&f.contentDocument.querySelector('.header');
+      if(el&&hdrWin.PSBS_hdrSet) hdrWin.PSBS_hdrSet(el.innerHTML);
+    }catch(e){}
+  }
+  function queueSync(){ if(!hdrRaf) hdrRaf=requestAnimationFrame(syncHeader); }
+  /* the shared header is a live copy of the visible page's header (menu button, search, profile picture, notice count...) */
+  function watchHeader(){
+    if(hdrObs){ hdrObs.disconnect(); hdrObs=null; }
+    try{
+      var f=frames[ORDER[cur]], el=f&&f.contentDocument&&f.contentDocument.querySelector('.header');
+      if(!el) return;
+      hdrObs=new (f.contentWindow.MutationObserver)(queueSync);
+      hdrObs.observe(el,{subtree:true,childList:true,attributes:true,characterData:true});
+    }catch(e){}
+  }
+  function paint(){
+    raf=0;
+    var w=W||width(), x=pager.scrollLeft/w;
+    var c=Math.max(0,Math.min(LAST,Math.round(x)));
+    if(c!==cur){cur=c;setCurrent();}
+  }
+  function setCurrent(){
+    var name=ORDER[cur]; document.title=TITLES[name];
+    if(prev>=0&&prev!==cur){ try{ var pf=frames[ORDER[prev]]; pf&&pf.contentWindow&&pf.contentWindow.PSBS_leave&&pf.contentWindow.PSBS_leave(); }catch(e){} }
+    prev=cur; watchHeader(); syncHeader();
+    try{ var cf=frames[name]; if(cf&&cf.contentWindow&&cf.contentWindow.PSBS_activated) cf.contentWindow.PSBS_activated(); }catch(e){}
+    ORDER.forEach(function(n,i){ var f=frames[n]; if(f) f.setAttribute('aria-hidden',i===cur?'false':'true'); if(f) f.tabIndex=i===cur?0:-1; });
+    applyLock();
+  }
+  /* ---- no page change while a page is scrolling up/down ----
+     While the visible page is being scrolled (finger moving it, or it is still gliding), or a touch begins while it is still
+     gliding, or the touch is going up/down, sideways swiping is switched off. Once the scroll has stopped, swiping works again. */
+  var vHeld=false, vLast=0, vT=0;
+  function vBusy(){ return vHeld || (performance.now()-vLast<150); }
+  function vSet(v){ pager.classList.toggle('vlock',!!v); }
+  function vCheck(){
+    clearTimeout(vT);
+    if(vBusy()){ vSet(true); vT=setTimeout(vCheck,60); } else vSet(false);
+  }
+  function applyLock(){ var l=!!locks[ORDER[cur]]; pager.classList.toggle('locked',l); hdrF.classList.toggle('off',l); }
+  function syncUrl(){
+    var name=ORDER[idx()], h=name==='home'?'':'#'+name;
+    try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}
+  }
+  pager.addEventListener('scroll',function(){
+    if(!raf) raf=requestAnimationFrame(paint);
+    var w0=W||width(), off=pager.scrollLeft%w0; if(off>.5&&w0-off>.5) setSwiping(true);
+    /* start loading everything the moment the person starts to swipe, so the next page is never empty */
+    ORDER.forEach(function(n){ if(!frames[n]) load(n); });
+    clearTimeout(settleT); settleT=setTimeout(function(){programmatic=false;syncUrl();setSwiping(false);},120);
+  },{passive:true});
+  if('onscrollend' in window) pager.addEventListener('scrollend',function(){programmatic=false;syncUrl();setSwiping(false);});
+
+  /* ---- moving between pages (menus, links, hash) ---- */
+  function go(name,hash){
+    var i=ORDER.indexOf(name); if(i<0) return;
+    var f=load(name);
+    W=width();
+    var after=function(){
+      if(!hash||hash.length<2) return;
+      var id=decodeURIComponent(hash.slice(1));
+      var run=function(){try{var el=f.contentDocument.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
+      if(ready[name]) setTimeout(run,380); else f.addEventListener('load',function(){setTimeout(run,600);},{once:true});
+    };
+    if(locks[ORDER[cur]]) pager.classList.remove('locked');
+    vHeld=false; vSet(false);
+    programmatic=true;
+    pager.scrollTo({left:i*W,behavior:reduce?'auto':'smooth'});
+    after();
+  }
+  window.addEventListener('hashchange',function(){var n=pageFromHash(); if(ORDER.indexOf(n)!==cur) go(n);});
+  window.addEventListener('resize',function(){W=width(); pager.scrollTo({left:cur*W,behavior:'auto'});});
+  hdrF.addEventListener('load',function(){ hdrWin=hdrF.contentWindow; });
+  if('ResizeObserver' in window) new ResizeObserver(function(){var w=width(); if(w!==W){W=w; pager.scrollTo({left:cur*W,behavior:'auto'});}}).observe(pager);
+
+  /* ---- API the pages talk to ---- */
+  var themeSig='', onceKeys={};
+  window.PSBS_SHELL={
+    go:go,
+    hdrH:function(v){ H=v; document.documentElement.style.setProperty('--hh',(v-10)+'px'); },
+    hdrReady:function(){ hdrReady=true; hdrWin=hdrF.contentWindow; pushAll(); watchHeader(); syncHeader(); },
+    /* tap on the shared header -> click the same button in the visible page's real header */
+    hclick:function(path){
+      try{
+        var f=frames[ORDER[cur]], el=f.contentDocument.querySelector('.header');
+        for(var i=0;el&&i<path.length;i++) el=el.children[path[i]];
+        if(el) el.click();
+      }catch(e){}
+    },
+    hclose:function(){ try{ var w=frames[ORDER[cur]].contentWindow; w.PSBS_closeDropdown&&w.PSBS_closeDropdown(); }catch(e){} },
+    /* a sideways drag that began on the header moves the pages */
+    hdrag:function(ph,x){
+      var w=W||width();
+      if(ph==='start' && vBusy()){ drag=null; return; }
+      if(ph==='start'){ drag={x0:x,left:pager.scrollLeft,lx:x,lt:performance.now(),v:0}; pager.style.scrollSnapType='none'; return; }
+      if(!drag) return;
+      if(ph==='move'){
+        var now=performance.now(), dt=Math.max(1,now-drag.lt);
+        drag.v=.8*drag.v+.2*((x-drag.lx)/dt); drag.lx=x; drag.lt=now;
+        pager.scrollLeft=Math.max(0,Math.min(LAST*w,drag.left-(x-drag.x0)));
+        return;
+      }
+      var dx=x-drag.x0, v=drag.v, to=cur;
+      if(dx<-w*.18||v<-.5) to=Math.min(LAST,cur+1); else if(dx>w*.18||v>.5) to=Math.max(0,cur-1);
+      drag=null; pager.style.scrollSnapType=''; go(ORDER[to]);
+    },
+    hdr:function(){}, reveal:function(){},   /* kept so older page scripts never fail */
+    vscroll:function(from){ if(from!==ORDER[cur]) return; vLast=performance.now(); vSet(true); clearTimeout(vT); vT=setTimeout(vCheck,160); },
+    vhold:function(from,v){ if(from!==ORDER[cur]) return; vHeld=!!v; if(v){ vSet(true); clearTimeout(vT); } else { vLast=Math.max(vLast,performance.now()-60); vCheck(); } },
+    lock:function(name,v){locks[name]=!!v; if(name===ORDER[cur]) applyLock();},
+    ready:function(name){ready[name]=true;pushAll(); if(ORDER[cur]===name){watchHeader();syncHeader();}},
+    theme:function(from,sig){
+      if(sig===themeSig) return; themeSig=sig;
+      document.documentElement.classList.toggle('dark',sig.split('|')[0]==='dark');
+      try{ hdrWin&&hdrWin.PSBS_applyTheme&&hdrWin.PSBS_applyTheme(sig); }catch(e){}
+      ORDER.forEach(function(n){ if(n===from) return; var f=frames[n]; try{ f&&f.contentWindow&&f.contentWindow.PSBS_applyTheme&&f.contentWindow.PSBS_applyTheme(sig); }catch(e){} });
+    },
+    once:function(k){ if(onceKeys[k]) return false; onceKeys[k]=1; return true; },
+    current:function(){return ORDER[cur];}
+  };
+
+  /* ---- start ---- */
+  var first=pageFromHash(); cur=ORDER.indexOf(first); W=width();
+  load(first, '');
+  pager.scrollLeft=cur*W; setCurrent();
+  requestAnimationFrame(function(){pager.scrollLeft=cur*W; paint();});
+  loadRest(first);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&e.altKey) go(ORDER[Math.min(LAST,cur+1)]);
+    if(e.key==='ArrowLeft'&&e.altKey) go(ORDER[Math.max(0,cur-1)]);
+  });
+})();
+</script>
+</body>
+</html>

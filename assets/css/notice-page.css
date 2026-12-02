@@ -1,0 +1,30 @@
+/* ===== Notices as a swipe page (notice.html) =====
+   The Notice Board used to be a slide-in panel. On this page the same panel is simply laid out as the page itself:
+   no slide, no dark backdrop, no close button; the page scrolls like Home / Gallery / Calendar. */
+html body .right-panel#rightPanel{
+  position:relative !important;inset:auto !important;transform:none !important;transition:none !important;
+  visibility:visible !important;pointer-events:auto !important;opacity:1 !important;
+  display:block !important;width:100% !important;max-width:none !important;height:auto !important;min-height:100vh;
+  border-radius:0 !important;box-shadow:none !important;overflow:visible !important;contain:none !important;will-change:auto;
+  padding-top:calc(var(--header-height,64px) + 6px);
+}
+html body .right-panel#rightPanel > .notice-close,
+html body .right-panel#rightPanel > .panel-header-source{display:none !important}
+html body .right-panel#rightPanel .panel-viewport,
+html body .right-panel#rightPanel .panel-slider,
+html body .right-panel#rightPanel .panel-pane{position:static !important;transform:none !important;overflow:visible !important;height:auto !important;transition:none !important}
+html body .right-panel#rightPanel .panel-pane-body{overflow:visible !important;min-height:60vh}
+html body .right-panel#rightPanel .panel-scroll-header{padding-top:18px}
+/* the notice list is the content: keep it centred and readable on wide screens */
+html body .right-panel#rightPanel .panel-scroll-header,
+html body .right-panel#rightPanel .panel-pane-body{max-width:760px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box}
+/* search lives on the Calendar page */
+html body #ddSearchBtn{display:none !important}
+/* sideways swipes must reach the pager: the old panel limited its pane to vertical panning (touch-action: pan-y) */
+html body .right-panel#rightPanel,
+html body .right-panel#rightPanel *{touch-action:auto !important}
+html body .right-panel#rightPanel .panel-pane,
+html body .right-panel#rightPanel .panel-pane-body,
+html body .right-panel#rightPanel{overscroll-behavior:auto !important}
+/* no icon beside the "Notice Board" heading */
+html body .right-panel#rightPanel .panel-scroll-header .doc-brand-icon{display:none !important}

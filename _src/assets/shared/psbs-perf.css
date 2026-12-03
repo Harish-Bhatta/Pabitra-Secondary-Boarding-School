@@ -1,0 +1,48 @@
+/* PSBS performance layer - loaded LAST on every page and in header.html.
+   Removes effects that are expensive on mid-range phones in places that scroll.
+   Overlays that appear briefly (search, photo viewer, modals) keep their blur. */
+
+/* 1. Header, cards and chips that sit over scrolling content: no backdrop blur, a slightly more solid fill instead */
+html body .header,
+html body .hero-eyebrow,
+html body .hv-corner,
+html body .hero-copy-card,
+html body .btn-glass,
+html body .right-panel .update-card,
+html body .profile-dropdown,
+html body .sidebar-footer-wrap .spiritual-branding {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body .header { background: color-mix(in srgb, var(--surface-solid, #fff) 94%, transparent) !important; }
+html body .profile-dropdown { background-color: color-mix(in srgb, var(--surface-solid, #fff) 97%, transparent); }
+
+/* 2. Nebula background: the orbs are already radial gradients that fade to transparent, so the extra blur only costs GPU time */
+html body .nebula-bg .orb,
+html.psbs-lite .nebula-bg .orb { filter: none !important; will-change: auto !important; }
+html body .hero-premium-bg .hero-glow { filter: none !important; will-change: auto !important; }
+
+/* 3. Large soft shadows on cards that scroll: one small shadow instead */
+html body .faculty-card,
+html body .gx-card,
+html body .quick-card,
+html body .notice-card,
+html body .update-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 4px 10px -6px rgba(15, 23, 42, .18) !important;
+}
+
+/* 4. will-change only where something really moves: drop it elsewhere (panels get it only while they are open) */
+html body .panel-slider,
+html body .sidebar,
+html body .right-panel,
+html body #mainSidebar .sb-pmenu,
+html body .profile-dropdown,
+html body .gx-card:hover,
+html body .gx-feat-img:hover { will-change: auto !important; }
+html body .right-panel.active, html body .sidebar.active, html body .sidebar.open { will-change: transform !important; }
+
+/* wide screens: the sidebar already shows the logo and name, so the page header keeps only the profile button */
+@media (min-width:1000px){
+  html body .header .nav-left .logo,
+  html body .header .brand-text { display: none !important; }
+}

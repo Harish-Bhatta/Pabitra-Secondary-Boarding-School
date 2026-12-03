@@ -1,0 +1,93 @@
+/* PSBS – menu performance. Loaded last on every page.
+   Removes work the browser did on every menu open without changing how anything looks. */
+
+/* 1. The profile dropdown and action menu have a solid background, so blurring what is behind them
+      was invisible but still re-computed on every frame while they opened. */
+html body .profile-dropdown,
+html body #profileDropdown,
+html body #actionMenu {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  /* animate only what actually changes (was "all", which also animates shadows/colours/size) */
+  transition: transform .3s var(--spring, cubic-bezier(.22, 1, .36, 1)), opacity .22s ease, visibility .22s ease !important;
+  will-change: transform, opacity;
+}
+
+/* 2. Full-screen blurred dialogs: no blur while they are closed (it only matters when they are open) */
+html body .modal-overlay:not(.active):not(.open):not(.show):not(.is-open) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 3. The fixed header re-blurs the page scrolling under it; a lighter blur looks the same and is much cheaper */
+html body header.header {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 4. Menu layers get their own compositor layer so opening them does not repaint the page behind */
+html body .sidebar-overlay,
+html body #sidebarOverlay { will-change: opacity; }
+
+
+/* Theme + share icon buttons beside the role text in the profile drop-down */
+.dropdown-user-meta .dd-role-row{display:flex;align-items:center;gap:6px;margin-top:2px}
+.dd-icon-btn{width:26px;height:26px;padding:0;border:0;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;font-size:.85rem;line-height:1;color:var(--primary);background:rgba(var(--primary-rgb),.12);-webkit-tap-highlight-color:transparent;transition:transform .2s ease,background .2s ease}
+.dd-icon-btn:active{transform:scale(.9)}
+
+
+/* Profile drop-down: name and the icon row below it use the theme colour (var(--primary)) */
+html body .profile-dropdown .dropdown-user-meta .name-row h4,
+html body .profile-dropdown #ddName{color:var(--primary) !important}
+html body .profile-dropdown .dd-role-row .dd-icon-btn,
+html body .profile-dropdown .dd-role-row .dd-icon-btn i{color:var(--primary) !important}
+
+
+/* Profile drop-down: the icon row sits in one rounded box instead of separate circles */
+html body .profile-dropdown .dropdown-user-meta .dd-role-row{
+  display:inline-flex;align-items:center;gap:2px;width:max-content;
+  margin-top:4px;padding:3px;border-radius:12px;
+  background:rgba(var(--primary-rgb),.12)}
+html body .profile-dropdown .dd-role-row .dd-icon-btn{
+  width:30px;height:26px;border-radius:9px;background:transparent !important}
+html body .profile-dropdown .dd-role-row .dd-icon-btn:active{
+  background:rgba(var(--primary-rgb),.18) !important;transform:scale(.92)}
+
+
+/* Profile drop-down: name and icons each sit in their own rounded box */
+html body .profile-dropdown .dropdown-user-meta:has(.dd-role-row){
+  background:none;padding:0;border-radius:0;gap:6px;align-items:flex-start}
+html body .profile-dropdown .dropdown-user-meta:has(.dd-role-row) .name-row{
+  display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;
+  padding:0;background:none;border-radius:0}
+html body .profile-dropdown .dropdown-user-meta:has(.dd-role-row) .name-row h4{
+  flex:0 1 auto;min-width:0;padding:5px 12px;border-radius:12px;
+  background:rgba(var(--primary-rgb),.12)}
+html body .profile-dropdown .dropdown-user-meta:has(.dd-role-row) .name-row .edit-name-icon{flex:none}
+html body .profile-dropdown .dropdown-user-meta .dd-role-row{
+  background:rgba(var(--primary-rgb),.12);padding:3px;margin-top:0;border-radius:12px}
+
+
+/* Icon card: last row of the profile drop-down, full width, icons evenly spaced */
+html body .profile-dropdown > .dd-role-row{
+  display:flex;align-items:center;justify-content:space-around;gap:4px;
+  width:auto;max-width:none;margin:6px 6px 6px;padding:4px;
+  border-radius:14px;background:rgba(var(--primary-rgb),.12)}
+html body .profile-dropdown > .dd-role-row .dd-icon-btn{
+  flex:1 1 0;width:auto;min-width:0;height:34px;border-radius:10px;font-size:1.05rem}
+html body .profile-dropdown > .dd-role-row .dd-icon-btn.si-hide{display:none !important}
+
+
+/* Bottom icon card: wider side gap so it lines up with the other links' content */
+html body .profile-dropdown > .dd-role-row{margin:6px 16px 10px;padding:4px}
+
+
+/* Bottom icon card: shorter – fits its icons instead of stretching across the drop-down */
+html body .profile-dropdown > .dd-role-row{
+  width:max-content;max-width:calc(100% - 32px);justify-content:flex-start;gap:4px}
+html body .profile-dropdown > .dd-role-row .dd-icon-btn{flex:0 0 auto;width:44px}
+
+
+/* Bottom icon row: no card background */
+html body .profile-dropdown > .dd-role-row{background:none !important;padding:0;border-radius:0}
+html body .profile-dropdown > .dd-role-row .dd-icon-btn:active{background:rgba(var(--primary-rgb),.12) !important}

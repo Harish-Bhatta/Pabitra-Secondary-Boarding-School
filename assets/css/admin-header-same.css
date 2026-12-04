@@ -1,0 +1,1 @@
+html body .header{transform:translate3d(0,var(--hy,0px),0)!important;will-change:transform;transition:none}html body .header .header-theme-toggle-btn{display:inline-flex!important}html body .header .brand-text strong{font-size:1.12rem!important}#psbsPtr{will-change:transform,opacity}

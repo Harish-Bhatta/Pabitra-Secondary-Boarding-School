@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Header</title>
+<meta name="robots" content="noindex" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" crossorigin onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" /></noscript>
+<link rel="stylesheet" href="assets/css/index-site-styles.css">
+<link rel="stylesheet" href="assets/shared/psbs-shared-polish.css">
+<link rel="stylesheet" href="assets/shared/psbs-nav-unify.css">
+<link rel="stylesheet" href="assets/css/index-extras.css">
+<link rel="stylesheet" href="assets/shared/menu-perf.css">
+<style>
+  /* The one shared header. It lives in index.html above the sliding pages, so it never moves sideways.
+     It is a live copy of the visible page's own header; taps are passed to that page's real buttons. */
+  html,body{margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important;height:100%!important;min-height:0!important;animation:none!important;opacity:1!important}
+  html body .header{transform:none!important;transition:box-shadow .3s ease,background .3s ease!important}
+  html body .header .profile-dropdown{display:none!important}
+  html body .header *{-webkit-user-select:none;user-select:none}
+  html, body, .header{touch-action:none}
+</style>
+<script>
+(function(){
+  try{
+    var d=false, p=localStorage.getItem('psbs_theme_preset')||'gold';
+    document.documentElement.className='';
+    var apply=function(){ if(!document.body) return; document.body.classList.toggle('dark',d); if(p&&p!=='default') document.body.classList.add('theme-'+p); };
+    if(document.body) apply(); else document.addEventListener('DOMContentLoaded',apply);
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="assets/shared/no-scrollbar.css">
+<link rel="stylesheet" href="assets/shared/no-notice-icon.css">
+<link rel="stylesheet" href="assets/shared/psbs-header.css">
+<style>
+  /* performance: the frame has nothing behind it to blur, so a blur only costs GPU time while the header slides. Solid colour instead. */
+  html body .header{background:var(--surface-solid,#fff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important;will-change:auto}
+  html body .header *{transition-property:color,background-color,opacity!important}
+</style>
+<link rel="stylesheet" href="assets/shared/psbs-perf.css">
+<style>html body .header.header{background:color-mix(in srgb,var(--surface-solid,#fff) 86%,transparent)!important}</style>
+<style>@media (min-width:768px){html body .header .nav-left .logo{display:block!important}html body .header .nav-left .brand-text{display:block!important}html body .header .hdr-pages{display:flex!important}}</style>
+<style>@media (min-width:768px){
+html body .header .hdr-pages{gap:4px;margin-right:8px}
+html body .header .hdr-page-btn{width:auto;height:38px;display:flex;align-items:center;gap:7px;padding:0 14px;border-radius:999px;font-size:1.05rem;text-decoration:none}
+html body .header .hdr-page-btn::after{content:attr(aria-label);font:600 .9rem "Plus Jakarta Sans",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:var(--text,#1e293b)}
+html body .header .hdr-page-btn[href="notice.html"]::after{content:"Notice"}
+html body .header .hdr-page-btn[aria-current=page]::after{color:var(--primary-dark,#d68910)}
+html body .header .hdr-page-btn:hover{background:rgba(var(--primary-rgb,243,156,18),.08)}
+}</style>
+</head>
+<body>
+<header class="header" role="banner"></header>
+<script>
+(function(){
+  var shell=null; try{ shell=window.parent.PSBS_SHELL; }catch(e){}
+  var hdr=document.querySelector('.header'), last='';
+  window.PSBS_hdrSet=function(html){ if(html===last) return; last=html; hdr.innerHTML=html; };
+  window.PSBS_applyTheme=function(s){
+    var parts=s.split('|'), dark=parts[0]==='dark', th=(parts[1]||'').split(' ').filter(Boolean), b=document.body;
+    b.classList.toggle('dark',dark);
+    (b.className.match(/\btheme-[\w-]+/g)||[]).forEach(function(c){ if(th.indexOf(c)<0) b.classList.remove(c); });
+    th.forEach(function(c){ b.classList.add(c); });
+  };
+  function pathOf(el){ var p=[]; while(el&&el!==hdr){ var par=el.parentElement; p.unshift([].indexOf.call(par.children,el)); el=par; } return p; }
+  /* taps -> the visible page's real button */
+  hdr.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('button,a,[role="button"],[tabindex]');
+    if(!el||!hdr.contains(el)||!shell) return;
+    e.preventDefault(); e.stopPropagation();
+    shell.hclick(pathOf(el));
+  },true);
+  /* anything that is not the profile button closes the profile menu, like a tap outside it on the page */
+  document.addEventListener('pointerdown',function(e){ if(shell&&!(e.target.closest&&e.target.closest('#headerProfileBtn'))) shell.hclose(); },true);
+  /* a sideways drag that starts on the header still changes the page */
+  var t=null;
+  function pt(e){ return e.touches&&e.touches[0]?e.touches[0]:(e.changedTouches&&e.changedTouches[0])||e; }
+  document.addEventListener('touchstart',function(e){ var p=pt(e); t={x:p.clientX,y:p.clientY,on:false}; },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!t||!shell) return; var p=pt(e), dx=p.clientX-t.x, dy=p.clientY-t.y;
+    if(!t.on){ if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){ t.on=true; shell.hdrag('start',t.x); } else return; }
+    shell.hdrag('move',p.clientX);
+  },{passive:true});
+  function end(e){ if(t&&t.on&&shell){ shell.hdrag('end',pt(e).clientX); } t=null; }
+  document.addEventListener('touchend',end,{passive:true});
+  document.addEventListener('touchcancel',end,{passive:true});
+  if(shell&&shell.hdrReady) shell.hdrReady();
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,0 @@
-html body .header{will-change:auto;transition:background .25s ease,box-shadow .25s ease!important}
-html.psbs-habs body .header.header{position:absolute!important;top:var(--psbs-top,0px)!important}
-/* same frosted glass as the public header */
-html body .header.header{background:color-mix(in srgb,var(--surface-solid,#fff) 86%,transparent)!important}
-html:not(.psbs-lite) body .header.header{-webkit-backdrop-filter:blur(14px) saturate(150%)!important;backdrop-filter:blur(14px) saturate(150%)!important}
-html body .header .brand-text strong{font-size:1.12rem!important}
-#psbsPtr{will-change:transform,opacity}

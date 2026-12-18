@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
+<title>Pabitra Secondary Boarding School</title>
+<meta name="description" content="Pabitra Secondary Boarding School - Quality Education since 2040 B.S. Official portal with gallery and school calendar." />
+<meta name="theme-color" content="#f39c12" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://psbs.edu.np/" />
+<meta property="og:title" content="Pabitra Secondary Boarding School" />
+<meta property="og:description" content="Quality Education since 2040 B.S. - School portal with gallery and school calendar." />
+<meta property="og:image" content="https://ikeexzsjsksyhdfflwqe.supabase.co/storage/v1/object/public/images/site/school" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://psbs.edu.np/" />
+<link rel="icon" href="https://ikeexzsjsksyhdfflwqe.supabase.co/storage/v1/object/public/images/site/logo" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-512.png" />
+<link rel="preconnect" href="https://ikeexzsjsksyhdfflwqe.supabase.co" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"Pabitra Secondary Boarding School","url":"https://psbs.edu.np/","logo":"https://ikeexzsjsksyhdfflwqe.supabase.co/storage/v1/object/public/images/site/logo","foundingDate":"1983","address":{"@type":"PostalAddress","addressRegion":"Doti","addressCountry":"NP"}}</script>
+<style>
+  :root{--bg:#f6f1e7;--dot:rgba(30,30,40,.28);--dot-on:#f39c12;--pill:rgba(255,255,255,.82);--pill-b:rgba(0,0,0,.06)}
+  html.dark{--bg:#0f1220;--dot:rgba(255,255,255,.3);--pill:rgba(24,28,48,.82);--pill-b:rgba(255,255,255,.08)}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+  /* the pager: the browser itself scrolls and snaps it, exactly like the quick-action cards */
+  #pager{will-change:scroll-position;position:fixed;inset:0;display:flex;overflow-x:hidden;overflow-y:hidden;scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;background:var(--bg)}
+  #pager::-webkit-scrollbar{display:none}
+  #pager.locked,#pager.vlock{overflow-x:hidden}
+  .pg{flex:0 0 100%;width:100%;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;contain:layout paint size}
+  .pg iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg);
+    transform:translate3d(0,0,0);backface-visibility:hidden}
+  /* soft first-paint placeholder, replaced as soon as the page behind it is ready */
+  .pg::before{content:"";position:absolute;inset:0;background:var(--bg)}
+  /* the one shared header: above the pages, never slides sideways */
+  #hdr{position:fixed;top:0;left:0;width:100%;height:var(--hh,60px);border:0;z-index:5;background:transparent;color-scheme:light dark;
+    transform:translateZ(0);will-change:transform;contain:strict;opacity:0;pointer-events:none}
+  #hdr.on{opacity:1;pointer-events:auto}
+  /* frosted glass for the shared header while pages slide: the blur must sit on this frame itself (a blur inside the frame cannot see the pages behind it).
+     Same 14px as the page headers; big screens (1000px+) always get it, smaller weak devices (html.psbs-lite) skip it. */
+  html:not(.psbs-lite) #hdr.on{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+  /* big screens: the header is solid (no blur), so nothing visibly glides behind it while the pages slide */
+  @media (min-width:1000px){html #hdr.on.on{-webkit-backdrop-filter:none;backdrop-filter:none}}
+  #hdr.off{opacity:0;pointer-events:none}
+  /* ===== the bottom bar: slim glass page switcher with a round back-to-top button beside it =====
+     one plain glass pill marks the open page and its icon takes the theme colour (--bp, from the open page's theme preset) */
+  :root{--bp:#f39c12;--bprgb:243,156,18}
+  #bdock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateZ(0);z-index:6;
+    transition:opacity .2s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+  #bdock.off{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(24px)}
+  #bnav{background:rgba(250,250,252,.58);border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 22px rgba(15,18,32,.14),inset 0 1px 0 rgba(255,255,255,.8);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-sizing:border-box}
+  html.dark #bnav{background:rgba(28,32,56,.6);border-color:rgba(255,255,255,.13);box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+  html.psbs-lite #bnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+  /* while the pages slide, the two frosted-glass bars would have to re-blur everything moving behind them on every frame (the main cause of swipe lag);
+     for that moment they turn into near-solid glass (no blur), and the blur comes back when the pages settle */
+  html.sw #bnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,250,252,.93)}
+  html.dark.sw #bnav{background:rgba(28,32,56,.94)}
+  html #bnav.press{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,250,252,.9)}
+  html.dark #bnav.press{background:rgba(28,32,56,.92)}
+  html.sw #hdr.on.on{-webkit-backdrop-filter:none;backdrop-filter:none}
+  @media (min-width:768px){#bdock{display:none!important}}   /* big screens use the header buttons instead */
+  #bnav{position:relative;display:flex;align-items:center;padding:5px 15px;border-radius:999px;transition:transform .26s cubic-bezier(.34,1.3,.64,1)}
+  #bnav.press{transform:scale(1.06)}   /* finger on the bar: it zooms in a little; lifting the finger zooms it back out */   /* side padding +9px, each tab 6px narrower: the bar keeps its width, the pill gets room to be wider */
+  #bpages{--bs:93px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
+  /* the pill: a plain piece of glass */
+  #bpill{position:absolute;left:-11px;top:0;bottom:0;width:calc(var(--bs) + 22px);border-radius:999px;pointer-events:none;transform:translateX(calc(var(--i,1)*var(--bs)));
+    background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);box-sizing:border-box;
+    box-shadow:0 2px 8px rgba(15,18,32,.12),inset 0 1px 0 #fff}
+  html.dark #bpill{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+  #bpill{will-change:transform}
+  .pg{position:relative}
+  .pg:not(.rdy)::after{content:"";position:absolute;z-index:2;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(128,128,128,.25);border-top-color:var(--bp,#f39c12);pointer-events:none;animation:pgspin .8s linear infinite,pgin .2s ease .4s both}
+  @keyframes pgspin{to{transform:rotate(360deg)}} @keyframes pgin{from{opacity:0}to{opacity:1}}
+  #bnav.ready #bpill{transition:transform .38s cubic-bezier(.34,1.18,.64,1)}   /* glides a hair past the tab and settles back: a small push and pull */
+  #bnav a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:var(--bs);height:46px;border-radius:999px;
+    text-decoration:none;color:rgba(30,30,40,.55);font:600 .82rem/1 "Plus Jakarta Sans",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-tap-highlight-color:transparent;-webkit-user-drag:none;transition:color .2s ease}
+  html.dark #bnav a{color:rgba(255,255,255,.62)}
+  #bnav svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  #bnav a[aria-current=page]{color:var(--bp)}
+  /* the open page's icon turns into an up arrow once that page has been scrolled down; tapping it then goes back to the top */
+  #bnav .ico{position:relative;display:block;width:25px;height:25px;flex:0 0 auto}
+  #bnav .ico svg{position:absolute;inset:0;transition:opacity .2s ease,transform .3s cubic-bezier(.34,1.4,.5,1)}
+  #bnav .ico .up{opacity:0;transform:translateY(9px) scale(.6)}
+  #bnav a.top .ic{opacity:0;transform:translateY(-9px) scale(.6)}
+  #bnav a.top .up{opacity:1;transform:none}
+  #bnav a:active .ico{transform:scale(.9)}
+  @media (max-width:767px){
+    #bpages{--bs:calc(clamp(68px,21vw,88px) - 15px)}
+    #bnav a .lbl{display:none}
+  }
+  /* big screens (1000 px and wider): no sidebar; pages are full width (hero backgrounds reach both edges) and keep their own slight side padding. */
+  @media (min-width:1000px){
+    :root{--bg:#F5F5F7}
+    html,body{background:#F5F5F7}
+  }
+</style>
+<link rel="stylesheet" href="assets/shared/no-scrollbar.css">
+<script src="assets/shared/offline.js" defer></script>
+<script>try{var c=navigator.connection||{};if(navigator.deviceMemory&&navigator.deviceMemory<=4||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4||c.saveData||/(^|-)2g$/.test(c.effectiveType||""))document.documentElement.classList.add("psbs-lite")}catch(e){}</script>
+</head>
+<body>
+<div id="pager" aria-live="off">
+  <section class="pg" data-page="gallery" aria-label="Gallery"></section>
+  <section class="pg" data-page="home" aria-label="Home"></section>
+  <section class="pg" data-page="calendar" aria-label="Calendar"></section>
+</div>
+<div id="bdock">
+<nav id="bnav" aria-label="Pages">
+  <div id="bpages" role="group" aria-label="Pages">
+    <span id="bpill" aria-hidden="true"></span>
+    <a href="gallery.html" data-go="gallery" aria-label="Gallery" data-name="Gallery" title="Gallery"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-4.6-4.6a1.5 1.5 0 0 0-2.1 0L5 19.7"/></svg><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg></span><span class="lbl">Gallery</span></a>
+    <a href="home.html" data-go="home" aria-label="Home" data-name="Home" title="Home"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h2.5v-5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5.5H17a1.5 1.5 0 0 0 1.5-1.5V9.5"/></svg><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg></span><span class="lbl">Home</span></a>
+    <a href="calendar.html" data-go="calendar" aria-label="Calendar" data-name="Calendar" title="Calendar"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 10h17"/></svg><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg></span><span class="lbl">Calendar</span></a>
+  </div>
+</nav>
+</div>
+<iframe id="hdr" src="header.html" title="Header" tabindex="-1"></iframe>
+<noscript><p style="padding:24px;font-family:sans-serif">Please enable JavaScript, or open <a href="home.html?standalone=1">Home</a>, <a href="gallery.html?standalone=1">Gallery</a> or <a href="calendar.html?standalone=1">Calendar</a>.</p></noscript>
+<script>
+(function(){
+  var ORDER=['gallery','home','calendar'], LAST=ORDER.length-1;
+  var TITLES={home:'Pabitra Secondary Boarding School',gallery:'Gallery · Pabitra Secondary Boarding School',calendar:'School Calendar · Pabitra Secondary Boarding School'};
+  var FILES={home:'home.html',gallery:'gallery.html',calendar:'calendar.html'};
+  var pager=document.getElementById('pager'), hdrF=document.getElementById('hdr'), hdrReady=false, hdrWin=null;
+  var secs={}, frames={}, ready={}, locks={}, cur=0, prev=-1, W=0, raf=0, settleT=0, programmatic=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ORDER.forEach(function(n,i){secs[n]=pager.children[i];});
+
+  function pageFromHash(){var h=(location.hash||'').replace('#','').split('/')[0].toLowerCase();return ORDER.indexOf(h)>=0?h:'home';}
+  function width(){return pager.clientWidth||window.innerWidth;}
+  function idx(){return Math.max(0,Math.min(LAST,Math.round(pager.scrollLeft/(W||width()))));}
+
+  /* ---- loading: the page you open first, then the other two quietly in the background ---- */
+  function load(name,hash){
+    if(frames[name]) return frames[name];
+    var f=document.createElement('iframe');
+    f.title=name.charAt(0).toUpperCase()+name.slice(1);
+    f.setAttribute('allow','clipboard-write; clipboard-read; web-share; fullscreen; camera; microphone; geolocation');
+    f.setAttribute('allowfullscreen','');
+    f.src=FILES[name]+(hash||'');
+    var done=function(){
+      clearTimeout(dog[name]); ready[name]=true; secs[name].classList.add('rdy'); pushAll();
+      if(ORDER[cur]===name){watchHeader();syncHeader();} setTimeout(function(){ if(ORDER[cur]===name){watchHeader();syncHeader();} },700);
+    };
+    f.addEventListener('load',function(){
+      /* a page whose stylesheet / script did not arrive is checked again a moment later, and only then loaded again (twice at most) */
+      if(!healthy(f)){ setTimeout(function(){ if(healthy(f)) done(); else if((tries[name]=(tries[name]||0)+1)<=2) reloadFrame(name); else done(); },900); return; }
+      done();
+    });
+    secs[name].appendChild(f); frames[name]=f; guard(name); return f;
+  }
+  var tries={}, dog={};
+  function healthy(f){
+    try{ var d=f.contentDocument, w=f.contentWindow; if(!d||!d.body||!d.body.children.length) return false;
+      var v=w.getComputedStyle(d.documentElement).getPropertyValue('--primary'); return !!(v&&v.trim()); }catch(e){ return true; }
+  }
+  function reloadFrame(name){
+    var f=frames[name]; if(!f) return; ready[name]=false; secs[name].classList.remove('rdy');
+    try{ f.contentWindow.location.replace(FILES[name]+'?r='+Date.now()); }catch(e){ f.src=FILES[name]+'?r='+Date.now(); }
+    guard(name);
+  }
+  /* watchdog: a page that has not finished loading after 10 s is asked again (twice at most) */
+  function guard(name){
+    clearTimeout(dog[name]);
+    dog[name]=setTimeout(function(){ if(!ready[name] && (tries[name]=(tries[name]||0)+1)<=2) reloadFrame(name); },10000);
+  }
+  function loadRest(first){
+    var rest=ORDER.filter(function(n){return n!==first;}), k=0;
+    function next(){
+      if(k>=rest.length) return;
+      var n=rest[k++], f=load(n);
+      var go=function(){ setTimeout(next,60); };   /* next page right after this one (no idle wait): the neighbours are ready sooner */
+      f.addEventListener('load',go,{once:true});
+      setTimeout(go,3500);   /* never wait forever on a slow page */
+    }
+    var first_f=frames[first];
+    /* weak phones (little memory / few cores / data saver / 2G): give the first page a clear head start - the neighbours
+       begin 2.5 s after it has loaded */
+    var weak=false; try{ var cn=navigator.connection||{}; weak=!!((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||cn.saveData||/(^|-)2g$/.test(cn.effectiveType||'')); }catch(e){}
+    var started=false, begin=function(){ if(started) return; started=true; next(); };
+    var start=function(){
+      if(!weak){ setTimeout(begin,0); return; }
+      setTimeout(begin,900);
+    };
+    if(first_f&&!ready[first]) first_f.addEventListener('load',start,{once:true}); else start();
+    setTimeout(function(){ if(k===0) begin(); },weak?7000:5000);
+  }
+
+  /* ---- shared header: pinned while pages slide, follows the finger while scrolling ---- */
+  var H=66, drag=null, hdrObs=null, hdrRaf=0, synced=false, shared=false;
+  /* The shared header is always the visible one (constant, never moves). Each page's own header stays invisible,
+     except while one of that page's popups is open (then the shared one steps aside so the popup is not covered). */
+  function pushHdr(i){
+    var f=frames[ORDER[i]]; if(!f) return;
+    try{ f.contentDocument.documentElement.classList.toggle('psbs-swiping',shared); }catch(e){}
+  }
+  /* header slides away while scrolling down and comes back when scrolling up (follows the finger and stays where it stops) */
+  var hy=0;
+  function hh(){ return Math.max(40,H-10); }
+  /* The page's own header scrolls with the page (the browser moves it, so it never lags). This shared copy is shown ONLY while the
+     pages slide sideways, standing exactly where the page's header is, so the header never travels sideways. */
+  function hApply(){ hdrF.style.transform='translate3d(0,'+hy.toFixed(1)+'px,0)'; }
+  function hFromPage(){ try{ var w=frames[ORDER[cur]].contentWindow; hy=w.PSBS_hy?w.PSBS_hy():0; }catch(e){ hy=0; } hApply(); }
+  function pushAll(){ for(var i=0;i<ORDER.length;i++) pushHdr(i); }
+  function setShared(){
+    var v=!!(hdrReady&&synced&&(moving||held)&&!locks[ORDER[cur]]);
+    if(v===shared) return; if(v) hFromPage(); shared=v; hdrF.classList.toggle('on',v); pushAll();
+  }
+  function syncHeader(){
+    hdrRaf=0; if(!hdrWin) return;
+    try{
+      var f=frames[ORDER[cur]], el=f&&f.contentDocument&&f.contentDocument.querySelector('.header');
+      if(el&&hdrWin.PSBS_hdrSet&&el.children.length){ hdrWin.PSBS_hdrSet(el.innerHTML); synced=true; }
+    }catch(e){}
+    setShared();
+  }
+  function queueSync(){ if(!hdrRaf) hdrRaf=requestAnimationFrame(syncHeader); }
+  /* the shared header is a live copy of the visible page's header (profile picture, ...) */
+  function watchHeader(){
+    if(hdrObs){ hdrObs.disconnect(); hdrObs=null; }
+    try{
+      var f=frames[ORDER[cur]], el=f&&f.contentDocument&&f.contentDocument.querySelector('.header');
+      if(!el) return;
+      hdrObs=new (f.contentWindow.MutationObserver)(queueSync);
+      hdrObs.observe(el,{subtree:true,childList:true,attributes:true,characterData:true});
+    }catch(e){}
+  }
+  var curDirty=false, moving=false, held=false, heldT=0;
+  function flushCur(){ if(curDirty){ curDirty=false; setCurrent(); } }
+  /* while the strip moves, every page's animations rest (less to paint); pages that are not on screen always rest */
+  function setMoving(v){
+    if(v===moving) return; moving=v; document.documentElement.classList.toggle('sw',v); setShared();
+  }
+  /* the active page icon in the shared header follows the swipe early (a third of the way), not after it has settled */
+  var actN='';
+  /* control bar: mark the open page, move the pill (it can be dragged with a finger), run the search / theme buttons, follow the page's theme colours */
+  var btopOn=false, bn=document.getElementById('bnav'), bpg=document.getElementById('bpages'), bpill=document.getElementById('bpill'), bIdx=ORDER.indexOf('home'), bDrag=null, bBlock=false, bPos=bIdx, SPRING=!!(window.CSS&&CSS.supports&&CSS.supports('transition-timing-function','linear(0,1)'));   /* bPos = where the pill is, in tab steps */
+  function glidePill(i){
+    var dist=Math.min(2,Math.abs(i-bPos)); bPos=i; bpill.style.transitionDuration=(.38+Math.max(0,dist-1)*.18)+'s';
+      /* a very small push past the tab and pull back (a light spring); the two end tabs get an even lighter one so the pill stays inside the bar */
+      bpill.style.transitionTimingFunction=SPRING?(i===1?'linear(0, 0.083, 0.265, 0.471, 0.66, 0.811, 0.919, 0.989, 1.027, 1.043, 1.046, 1.04, 1.031, 1.021, 1.013, 1.007, 1.002, 1, 0.998, 0.998, 0.998, 0.998, 1)':'linear(0, 0.08, 0.247, 0.431, 0.596, 0.729, 0.829, 0.9, 0.946, 0.975, 0.992, 1.001, 1.005, 1.006, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1, 1)'):(i===1?'cubic-bezier(.34,1.18,.64,1)':'cubic-bezier(.34,1.08,.64,1)');   /* one tab = .32s, two tabs = .5s: same speed either way */
+      bpill.style.transform=''; bpill.style.setProperty('--i',i);
+  }
+  function bMark(i){
+    bIdx=i; var nb=bpg.querySelectorAll('a[data-go]');
+    if(btopOn&&ORDER[i]!==ORDER[cur]){ btopOn=false; for(var z=0;z<nb.length;z++) if(nb[z].classList.contains('top')) bTopMark(nb[z],false); }
+    for(var q=0;q<nb.length;q++){ if(nb[q].getAttribute('data-go')===ORDER[i]) nb[q].setAttribute('aria-current','page'); else nb[q].removeAttribute('aria-current'); }
+    if(!bDrag) glidePill(i);
+  }
+  function bTheme(){
+    try{
+      var d=frames[ORDER[cur]].contentDocument, cs=d.defaultView.getComputedStyle(d.body), st=document.documentElement.style, v;
+      if((v=cs.getPropertyValue('--primary').trim())) st.setProperty('--bp',v);
+      if((v=cs.getPropertyValue('--primary-rgb').trim())) st.setProperty('--bprgb',v);
+    }catch(e){}
+  }
+  bMark(bIdx);
+  setTimeout(function(){ bn.classList.add('ready'); },150);
+  /* touching the bar: the pill goes under the finger straight away and follows it; lifting the finger opens the page the pill is over (a plain tap = the tapped icon) */
+  function bSetPill(off,to){
+    bpill.style.transform='translateX('+off+'px)'; if(bDrag) bPos=off/bDrag.bw;
+    if(bDrag&&to!==bDrag.to){ bDrag.to=to; var nb=bpg.querySelectorAll('a[data-go]'); for(var q=0;q<nb.length;q++){ if(q===to) nb[q].setAttribute('aria-current','page'); else nb[q].removeAttribute('aria-current'); } }
+  }
+  bpg.addEventListener('pointerdown',function(e){
+    if(e.button>0) return;
+    var r=bpg.getBoundingClientRect(), pr=bpill.getBoundingClientRect(), sc=r.width/bpg.offsetWidth||1,
+        bw=bpg.querySelector('a').offsetWidth, t=Math.max(0,Math.min(LAST,Math.floor((e.clientX-r.left)/sc/bw))),
+        onPill=e.clientX>=pr.left&&e.clientX<=pr.right;
+    bn.classList.add('press');
+    bDrag={id:e.pointerId,to:onPill?bIdx:t,moved:false,sx:e.clientX,base:t*bw,bw:bw,v:[]};   /* a tap on the pill itself means the icon it is on */
+    try{bpg.setPointerCapture(e.pointerId);}catch(_){}
+    /* finger on the pill itself: it stays where it is and waits to be dragged.
+       finger on another icon: the pill glides over to that icon at once, smoothly (no jump) */
+    if(!onPill){
+      glidePill(t);
+      var nb=bpg.querySelectorAll('a[data-go]'); for(var q=0;q<nb.length;q++){ if(q===t) nb[q].setAttribute('aria-current','page'); else nb[q].removeAttribute('aria-current'); }
+    }
+  });
+  bpg.addEventListener('pointermove',function(e){
+    if(!bDrag||e.pointerId!==bDrag.id) return;
+    var dx=e.clientX-bDrag.sx;
+    if(!bDrag.moved){
+      if(Math.abs(dx)<3) return; bDrag.moved=true;
+      /* start from the pill's real position (even mid-glide) so nothing jumps; from here the pill moves exactly as far as the finger */
+      var r2=bpg.getBoundingClientRect(), pr2=bpill.getBoundingClientRect(), pl=parseFloat(getComputedStyle(bpill).left)||0;
+      bDrag.sc=r2.width/bpg.offsetWidth||1; bDrag.base=(pr2.left-r2.left)/bDrag.sc-pl; bDrag.sx=e.clientX; dx=0;
+    }
+    bDrag.v.push({t:e.timeStamp,x:e.clientX}); if(bDrag.v.length>4) bDrag.v.shift();
+    bpill.style.transition='transform .06s linear';
+    var off=Math.max(0,Math.min(LAST*bDrag.bw,bDrag.base+dx/(bDrag.sc||1)));
+    bSetPill(off,Math.max(0,Math.min(LAST,Math.round(off/bDrag.bw))));
+  });
+  function bEnd(e){
+    bn.classList.remove('press');
+    if(!bDrag||(e&&e.pointerId!==bDrag.id)) return;
+    var d=bDrag; bDrag=null;
+    bBlock=true; setTimeout(function(){bBlock=false;},60);
+    bpill.style.transition='';
+    if(e&&e.type==='pointercancel'){ bMark(bIdx); return; }
+    if(d.moved&&d.v&&d.v.length>1){
+      var v0=d.v[0], v1=d.v[d.v.length-1], dt=v1.t-v0.t, vx=dt>0?(v1.x-v0.x)/dt:0, dir=vx>.4?1:(vx<-.4?-1:0), si=Math.round(d.base/d.bw);
+      if(dir&&d.to===si) d.to=Math.max(0,Math.min(LAST,si+dir));
+    }
+    var name=ORDER[d.to], a=bpg.querySelector('a[data-go="'+name+'"]');
+    bMark(d.to);
+    if(a&&a.classList.contains('top')&&name===ORDER[cur]){ try{ frames[name].contentWindow.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(_){} return; }
+    go(name);
+  }
+  bpg.addEventListener('pointerup',bEnd); bpg.addEventListener('pointercancel',bEnd);
+
+  function setActive(i){
+    var n=ORDER[i]; if(n===actN) return; actN=n;
+    try{
+      var f=n==='home'?'home.html':n+'.html', bs=hdrF.contentDocument.querySelectorAll('.hdr-page-btn');
+      for(var k=0;k<bs.length;k++){ if((bs[k].getAttribute('href')||'')===f) bs[k].setAttribute('aria-current','page'); else bs[k].removeAttribute('aria-current'); }
+    }catch(e){}
+  }
+  function paint(){
+    raf=0;
+    var w=W||width(), x=pager.scrollLeft/w;
+    var from=prev>=0?prev:cur, dd=x-from;
+    setActive(Math.max(0,Math.min(LAST,Math.abs(dd)>.35?from+(dd>0?1:-1):from)));
+    var c=Math.max(0,Math.min(LAST,Math.round(x)));
+    if(c!==cur){cur=c;curDirty=true;}   /* the heavy work (header copy, leave/activate, aria) waits until the strip has settled, so the swipe itself stays at full speed */
+  }
+    function setCurrent(){
+    bTheme(); bMark(cur); setTimeout(bTopUpdate,60);
+    var name=ORDER[cur]; document.title=TITLES[name];
+    if(prev>=0&&prev!==cur){ try{ var pf=frames[ORDER[prev]]; pf&&pf.contentWindow&&pf.contentWindow.PSBS_leave&&pf.contentWindow.PSBS_leave(); }catch(e){} }
+    prev=cur; watchHeader(); syncHeader();
+    try{ var cf=frames[name]; if(cf&&cf.contentWindow&&cf.contentWindow.PSBS_activated) cf.contentWindow.PSBS_activated(); }catch(e){}
+    ORDER.forEach(function(n,i){ var f=frames[n]; if(f){ try{ f.contentDocument.documentElement.classList.toggle('psbs-off',i!==cur); }catch(e){} }
+    if(f) f.setAttribute('aria-hidden',i===cur?'false':'true'); if(f) f.tabIndex=i===cur?0:-1; });
+    applyLock();
+  }
+  /* ---- no page change while a page is scrolling up/down ----
+     While the visible page is being scrolled (finger moving it, or it is still gliding), or a touch begins while it is still
+     gliding, or the touch is going up/down, sideways swiping is switched off. Once the scroll has stopped, swiping works again. */
+  var vHeld=false, vLast=0, vT=0;
+  function vBusy(){ return vHeld || (performance.now()-vLast<150); }
+  var vOn=false;
+  function vSet(v){ vOn=!!v; pager.classList.toggle('vlock',!!v); }
+  function vCheck(){
+    clearTimeout(vT);
+    if(vBusy()){ vSet(true); vT=setTimeout(vCheck,60); } else vSet(false);
+  }
+  function applyLock(){ var l=!!locks[ORDER[cur]]; pager.classList.toggle('locked',l); hdrF.classList.toggle('off',l); var bd=document.getElementById('bdock'); if(bd) bd.classList.toggle('off',l); setShared(); }
+  function syncUrl(){
+    var name=ORDER[idx()], h=name==='home'?'':'#'+name;
+    try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}
+  }
+  pager.addEventListener('scroll',function(){
+    if(!raf) raf=requestAnimationFrame(paint);
+    if(!moving){
+      setMoving(true);
+      /* start loading everything the moment the person starts to swipe, so the next page is never empty */
+      /* only a real drag away from the current page counts (the first positioning on Home also fires a scroll event and used to start all four pages at once) */
+      if(Math.abs(pager.scrollLeft-cur*(W||width()))>8) ORDER.forEach(function(n){ if(!frames[n]) load(n); });
+    }
+    clearTimeout(settleT); settleT=setTimeout(settled,90);
+  },{passive:true});
+  var glideT=0;
+  function glideEnd(){ pager.style.scrollSnapType=''; if(!moving) document.documentElement.classList.remove('sw'); }
+  function settled(){ programmatic=false; glideEnd(); syncUrl(); flushCur(); if(shared) hFromPage(); setMoving(false); }
+  if('onscrollend' in window) pager.addEventListener('scrollend',function(){ clearTimeout(settleT); settled(); });
+
+  /* ---- moving between pages (menus, links, hash) ---- */
+  function go(name,hash){
+    var i=ORDER.indexOf(name); if(i<0) return;
+    setActive(i); bMark(i);
+    var f=load(name);
+    W=width();
+    var after=function(){
+      if(!hash||hash.length<2) return;
+      var id=decodeURIComponent(hash.slice(1));
+      var run=function(){try{var el=f.contentDocument.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}};
+      if(ready[name]) setTimeout(run,380); else f.addEventListener('load',function(){setTimeout(run,600);},{once:true});
+    };
+    if(locks[ORDER[cur]]) pager.classList.remove('locked');
+    vHeld=false; vSet(false);
+    programmatic=true;
+    if(i!==cur){ pager.style.scrollSnapType='none'; document.documentElement.classList.add('sw'); clearTimeout(glideT); glideT=setTimeout(glideEnd,1500); }
+    pager.scrollTo({left:i*W,behavior:reduce?'auto':'smooth'});
+    after();
+  }
+  window.addEventListener('hashchange',function(){var n=pageFromHash(); if(ORDER.indexOf(n)!==cur) go(n);});
+  window.addEventListener('resize',function(){W=width(); pager.scrollTo({left:cur*W,behavior:'auto'});});
+  hdrF.addEventListener('load',function(){ hdrWin=hdrF.contentWindow; });
+  if('ResizeObserver' in window) new ResizeObserver(function(){var w=width(); if(w!==W){W=w; pager.scrollTo({left:cur*W,behavior:'auto'});}}).observe(pager);
+
+  /* ---- API the pages talk to ---- */
+  var themeSig='', onceKeys={};
+  window.PSBS_SHELL={
+    go:go,
+    hdrH:function(v){ if(v-10>30) { H=v; document.documentElement.style.setProperty('--hh',(v-10)+'px'); } },
+    hdrReady:function(){ hdrReady=true; hdrWin=hdrF.contentWindow; watchHeader(); syncHeader(); },
+    /* tap on the shared header -> click the same button in the visible page's real header */
+    hclick:function(path){
+      try{
+        var f=frames[ORDER[cur]], el=f.contentDocument.querySelector('.header');
+        for(var i=0;el&&i<path.length;i++) el=el.children[path[i]];
+        if(el) el.click();
+      }catch(e){}
+    },
+    hclose:function(){ try{ var w=frames[ORDER[cur]].contentWindow; w.PSBS_closeDropdown&&w.PSBS_closeDropdown(); }catch(e){} },
+    /* a sideways drag that began on the header moves the pages */
+    hdrag:function(ph,x){
+      return; /* swiping to change tabs is turned off: pages change only with the buttons */
+      var w=W||width();
+      if(ph==='start' && vBusy()){ drag=null; return; }
+      if(ph==='start'){ drag={x0:x,left:pager.scrollLeft,lx:x,lt:performance.now(),v:0}; pager.style.scrollSnapType='none'; return; }
+      if(!drag) return;
+      if(ph==='move'){
+        var now=performance.now(), dt=Math.max(1,now-drag.lt);
+        drag.v=.8*drag.v+.2*((x-drag.lx)/dt); drag.lx=x; drag.lt=now;
+        pager.scrollLeft=Math.max(0,Math.min(LAST*w,drag.left-(x-drag.x0)));
+        return;
+      }
+      var dx=x-drag.x0, v=drag.v, to=cur;
+      if(dx<-w*.18||v<-.5) to=Math.min(LAST,cur+1); else if(dx>w*.18||v>.5) to=Math.max(0,cur-1);
+      drag=null; pager.style.scrollSnapType=''; go(ORDER[to]);
+    },
+    hdr:function(){}, reveal:function(){},   /* kept so older page scripts never fail */
+    hdrScroll:function(){},
+    /* a finger went down on the visible page: the shared header takes over at once (before anything can move sideways); handed back as soon as the gesture is vertical, or shortly after the finger lifts */
+    hold:function(from,v,delay){ if(from!==ORDER[cur]) return; clearTimeout(heldT);
+      if(v){ held=true; setShared(); }
+      else if(delay>0){ heldT=setTimeout(function(){ held=false; setShared(); },delay); }
+      else { held=false; setShared(); } },
+    vscroll:function(from){ if(from!==ORDER[cur]) return; bTopUpdate(); vLast=performance.now(); if(!vOn){ vOn=true; vSet(true); clearTimeout(vT); vT=setTimeout(vCheck,160); } },
+    vhold:function(from,v){ if(from!==ORDER[cur]) return; vHeld=!!v; if(v){ vSet(true); clearTimeout(vT); } else { vLast=Math.max(vLast,performance.now()-60); vCheck(); } },
+    lock:function(name,v){locks[name]=!!v; if(name===ORDER[cur]) applyLock();},
+    ready:function(name){ready[name]=true;pushAll(); if(ORDER[cur]===name){watchHeader();syncHeader();bTheme();}},
+    theme:function(from,sig){
+      setTimeout(bTheme,30);
+      if(sig===themeSig) return; themeSig=sig;
+      document.documentElement.classList.toggle('dark',sig.split('|')[0]==='dark');
+      try{ hdrWin&&hdrWin.PSBS_applyTheme&&hdrWin.PSBS_applyTheme(sig); }catch(e){}
+      ORDER.forEach(function(n){ if(n===from) return; var f=frames[n]; try{ f&&f.contentWindow&&f.contentWindow.PSBS_applyTheme&&f.contentWindow.PSBS_applyTheme(sig); }catch(e){} });
+    },
+    once:function(k){ if(onceKeys[k]) return false; onceKeys[k]=1; return true; },
+    current:function(){return ORDER[cur];}
+  };
+
+  document.getElementById('bnav').addEventListener('click',function(e){
+    if(bBlock) return; var a=e.target.closest&&e.target.closest('a[data-go]'); if(!a) return; e.preventDefault();
+    if(a.classList.contains('top')&&a.getAttribute('data-go')===ORDER[cur]){ try{ frames[ORDER[cur]].contentWindow.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(_){} return; }
+    go(a.getAttribute('data-go'));
+  });
+  /* once the open page is scrolled down, its icon in the bar turns into an up arrow (class 'top'); tapping it scrolls back to the top */
+  function bTopUpdate(){
+    var y=0; try{ var w=frames[ORDER[cur]].contentWindow; y=w.PSBS_scrollY?w.PSBS_scrollY():(w.pageYOffset||0); }catch(e){}
+    var on=y>320; if(on===btopOn) return; btopOn=on;
+    var all=bpg.querySelectorAll('a[data-go]'); for(var z=0;z<all.length;z++){ var cu=all[z].getAttribute('data-go')===ORDER[cur]; if(all[z].classList.contains('top')!==(on&&cu)) bTopMark(all[z],on&&cu); }
+  }
+  function bTopMark(el,on){
+    el.classList.toggle('top',on);
+    el.setAttribute('aria-label',on?'Back to top':(el.getAttribute('data-name')||'')); el.title=on?'Back to top':(el.getAttribute('data-name')||'');
+  }
+  /* ---- start ---- */
+  var first=pageFromHash(); cur=ORDER.indexOf(first); W=width();
+  load(first, '');
+  pager.scrollLeft=cur*W; setCurrent();
+  requestAnimationFrame(function(){pager.scrollLeft=cur*W; paint();});
+  loadRest(first);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'&&e.altKey) go(ORDER[Math.min(LAST,cur+1)]);
+    if(e.key==='ArrowLeft'&&e.altKey) go(ORDER[Math.max(0,cur-1)]);
+  });
+})();
+</script>
+</body>
+</html>

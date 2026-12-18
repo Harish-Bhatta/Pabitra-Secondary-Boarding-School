@@ -28,7 +28,7 @@
   html.dark{--bg:#0f1220;--dot:rgba(255,255,255,.3);--pill:rgba(24,28,48,.82);--pill-b:rgba(255,255,255,.08)}
   html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
   /* the pager: the browser itself scrolls and snaps it, exactly like the quick-action cards */
-  #pager{will-change:scroll-position;position:fixed;inset:0;display:flex;overflow-x:hidden;overflow-y:hidden;scroll-snap-type:x mandatory;
+  #pager{position:fixed;inset:0;display:flex;overflow-x:hidden;overflow-y:hidden;scroll-snap-type:x mandatory;
     overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;background:var(--bg)}
   #pager::-webkit-scrollbar{display:none}
   #pager.locked,#pager.vlock{overflow-x:hidden}
@@ -57,23 +57,17 @@
     -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-sizing:border-box}
   html.dark #bnav{background:rgba(28,32,56,.6);border-color:rgba(255,255,255,.13);box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
   html.psbs-lite #bnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
-  /* while the pages slide, the two frosted-glass bars would have to re-blur everything moving behind them on every frame (the main cause of swipe lag);
-     for that moment they turn into near-solid glass (no blur), and the blur comes back when the pages settle */
-  html.sw #bnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,250,252,.93)}
-  html.dark.sw #bnav{background:rgba(28,32,56,.94)}
-  html.sw #hdr.on.on{-webkit-backdrop-filter:none;backdrop-filter:none}
   @media (min-width:768px){#bdock{display:none!important}}   /* big screens use the header buttons instead */
-  #bnav{position:relative;display:flex;align-items:center;padding:5px 14px;border-radius:999px;transition:transform .26s cubic-bezier(.34,1.3,.64,1)}
-  #bnav.press{transform:scale(1.06)}   /* finger on the bar: it zooms in a little; lifting the finger zooms it back out */   /* side padding +9px, each tab 6px narrower: the bar keeps its width, the pill gets room to be wider */
-  #bpages{--bs:102px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
+  #bnav{position:relative;display:flex;align-items:center;padding:5px 7px;border-radius:999px}
+  #bpages{position:relative;display:grid;grid-template-columns:repeat(3,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
   /* the pill: a plain piece of glass */
-  #bpill{position:absolute;left:-10px;top:0;bottom:0;width:calc(var(--bs) + 20px);border-radius:999px;pointer-events:none;transform:translateX(calc(var(--i,1)*var(--bs)));
-    background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);box-sizing:border-box;
-    box-shadow:0 2px 8px rgba(15,18,32,.12),inset 0 1px 0 #fff}
-  html.dark #bpill{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+  #bpill{position:absolute;left:0;top:0;bottom:0;width:33.3333%;pointer-events:none;transform:translateX(100%)}
+  #bpill::before{content:"";position:absolute;left:-7px;right:-7px;top:0;bottom:0;border-radius:999px;box-sizing:border-box;
+    background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(15,18,32,.12),inset 0 1px 0 #fff}
+  html.dark #bpill::before{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2)}
   #bpill{will-change:transform}
-  #bnav.ready #bpill{transition:transform .32s cubic-bezier(.34,1.25,.64,1)}   /* glides a hair past the tab and settles back: a small push and pull */
-  #bnav a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:var(--bs);height:46px;border-radius:999px;
+  #bnav.ready #bpill{transition:transform .2s cubic-bezier(.32,.72,0,1)}   /* one steady speed for every pill move */
+  #bnav a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:108px;height:46px;border-radius:999px;
     text-decoration:none;color:rgba(30,30,40,.55);font:600 .82rem/1 "Plus Jakarta Sans",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
     -webkit-tap-highlight-color:transparent;-webkit-user-drag:none;transition:color .2s ease}
   html.dark #bnav a{color:rgba(255,255,255,.62)}
@@ -87,7 +81,7 @@
   #bnav a.top .up{opacity:1;transform:none}
   #bnav a:active .ico{transform:scale(.9)}
   @media (max-width:767px){
-    #bpages{--bs:calc(clamp(68px,21vw,88px) - 6px)}
+    #bnav a{width:clamp(54px,16.5vw,68px)}
     #bnav a .lbl{display:none}
   }
   /* big screens (1000 px and wider): no sidebar; pages are full width (hero backgrounds reach both edges) and keep their own slight side padding. */
@@ -228,18 +222,18 @@
   function flushCur(){ if(curDirty){ curDirty=false; setCurrent(); } }
   /* while the strip moves, every page's animations rest (less to paint); pages that are not on screen always rest */
   function setMoving(v){
-    if(v===moving) return; moving=v; document.documentElement.classList.toggle('sw',v); setShared();
+    if(v===moving) return; moving=v; setShared();
+    ORDER.forEach(function(n){ var f=frames[n]; try{ f&&f.contentDocument.documentElement.classList.toggle('psbs-moving',v); }catch(e){} });
   }
   /* the active page icon in the shared header follows the swipe early (a third of the way), not after it has settled */
   var actN='';
   /* control bar: mark the open page, move the pill (it can be dragged with a finger), run the search / theme buttons, follow the page's theme colours */
-  var btopOn=false, bn=document.getElementById('bnav'), bpg=document.getElementById('bpages'), bpill=document.getElementById('bpill'), bIdx=ORDER.indexOf('home'), bDrag=null, bBlock=false, bPos=bIdx;   /* bPos = where the pill is, in tab steps */
+  var btopOn=false, bn=document.getElementById('bnav'), bpg=document.getElementById('bpages'), bpill=document.getElementById('bpill'), bIdx=ORDER.indexOf('home'), bDrag=null, bBlock=false;
   function bMark(i){
     bIdx=i; var nb=bpg.querySelectorAll('a[data-go]');
     if(btopOn&&ORDER[i]!==ORDER[cur]){ btopOn=false; for(var z=0;z<nb.length;z++) if(nb[z].classList.contains('top')) bTopMark(nb[z],false); }
     for(var q=0;q<nb.length;q++){ if(nb[q].getAttribute('data-go')===ORDER[i]) nb[q].setAttribute('aria-current','page'); else nb[q].removeAttribute('aria-current'); }
-    if(!bDrag){ var dist=Math.min(2,Math.abs(i-bPos)); bPos=i; bpill.style.transitionDuration=(.32+Math.max(0,dist-1)*.18)+'s';   /* one tab = .32s, two tabs = .5s: same speed either way */
-      bpill.style.transform=''; bpill.style.setProperty('--i',i); }
+    if(!bDrag) bpill.style.transform='translateX('+(i*100)+'%)';
   }
   function bTheme(){
     try{
@@ -252,13 +246,12 @@
   setTimeout(function(){ bn.classList.add('ready'); },150);
   /* touching the bar: the pill goes under the finger straight away and follows it; lifting the finger opens the page the pill is over (a plain tap = the tapped icon) */
   function bSetPill(off,to){
-    bpill.style.transform='translateX('+off+'px)'; if(bDrag) bPos=off/bDrag.bw;
+    bpill.style.transform='translateX('+off+'px)';
     if(bDrag&&to!==bDrag.to){ bDrag.to=to; var nb=bpg.querySelectorAll('a[data-go]'); for(var q=0;q<nb.length;q++){ if(q===to) nb[q].setAttribute('aria-current','page'); else nb[q].removeAttribute('aria-current'); } }
   }
   bpg.addEventListener('pointerdown',function(e){
     if(e.button>0) return;
-    bn.classList.add('press');
-    var r=bpg.getBoundingClientRect(), bw=bpg.querySelector('a').offsetWidth, t=Math.max(0,Math.min(LAST,Math.floor((e.clientX-r.left)/bw)));
+    var r=bpg.getBoundingClientRect(), bw=bpill.offsetWidth, t=Math.max(0,Math.min(LAST,Math.floor((e.clientX-r.left)/bw)));
     bDrag={id:e.pointerId,to:-1,moved:false,sx:e.clientX,base:t*bw,bw:bw};
     try{bpg.setPointerCapture(e.pointerId);}catch(_){}
     bpill.style.transition='';   /* same smooth glide as every other pill move */
@@ -273,7 +266,6 @@
     bSetPill(off,Math.max(0,Math.min(LAST,Math.round(off/bDrag.bw))));
   });
   function bEnd(e){
-    bn.classList.remove('press');
     if(!bDrag||(e&&e.pointerId!==bDrag.id)) return;
     var d=bDrag; bDrag=null;
     bBlock=true; setTimeout(function(){bBlock=false;},60);

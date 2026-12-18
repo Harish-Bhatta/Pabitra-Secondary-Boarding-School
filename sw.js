@@ -9,7 +9,7 @@
 
    When you publish a new version of the site, change VERSION below so visitors pick it up.
    ===================================================================== */
-const VERSION = 'v127-2026-12-18-swipe-lean-pill-spring';
+const VERSION = 'v123-2026-12-18-pill-wider-bar-default';
 const SHELL = 'psbs-shell-' + VERSION;      // pages, styles, scripts (replaced on every new VERSION)
 const RUNTIME = 'psbs-runtime-v1';          // libraries and fonts from CDNs
 const DATA = 'psbs-data-v1';                // last good Supabase table reads

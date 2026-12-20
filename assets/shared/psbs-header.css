@@ -1,0 +1,106 @@
+html body .header{position:fixed!important;top:0!important;left:0!important;right:0!important;transform:none!important;translate:none!important;transition:background .25s ease,box-shadow .25s ease!important;contain:layout style;box-shadow:none!important}html body .header:after{opacity:0!important}html body .header .navbar{display:flex!important;align-items:center;justify-content:space-between;gap:10px!important;height:100%;padding:0 max(14px,env(safe-area-inset-left)) 0 max(14px,env(safe-area-inset-right))!important;box-sizing:border-box}html body .header .nav-left{display:flex!important;align-items:center;gap:10px!important;flex:1 1 auto;min-width:0}html body .header .nav-right{display:flex!important;align-items:center;gap:6px!important;flex:0 0 auto}html body .header .logo{flex:0 0 auto;width:38px!important;height:38px!important;object-fit:cover;border-radius:50%}html body .header .brand-text{display:flex!important;flex-direction:column;justify-content:center;min-width:0;margin:0!important}html body .header .brand-text strong{display:block;font-size:1.12rem!important;line-height:1.1;font-weight:800!important;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .header .brand-text span{display:none!important}html body .header .profile-btn{width:40px!important;height:40px!important;flex:0 0 auto;font-size:1rem}html body .header .header-theme-presets-btn,html body .header .header-theme-toggle-btn{display:none!important}@media(max-width:360px){html body .header .navbar{padding:0 10px!important;gap:8px!important}html body .header .logo{width:34px!important;height:34px!important}html body .header .brand-text strong{font-size:1.02rem!important}html body .header .profile-btn{width:36px!important;height:36px!important}}@media(min-width:1200px){html body .header .nav-left .logo,html body .header .brand-text{display:flex!important}html body .header .logo{display:block!important}}html body .profile-dropdown .dd-viewer-tag{display:inline-flex;align-items:center;width:max-content;margin-top:3px;padding:2px 10px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);background:rgba(var(--primary-rgb,243,156,18),.12)}html.psbs-swiping body .header{visibility:hidden!important}html.psbs-swiping body .header .profile-dropdown.active{visibility:visible!important}html body .header .hdr-pages{display:flex;align-items:center;gap:2px;flex:0 0 auto;margin-right:2px}html body .header .hdr-page-btn{width:34px;height:34px;display:grid;place-items:center;font-size:1.12rem;line-height:1;color:var(--primary);background:transparent;border:0;border-radius:50%;-webkit-tap-highlight-color:transparent;transition:background-color .2s ease,transform .15s ease}html body .header .hdr-page-btn i{color:inherit;display:block}html body .header .hdr-page-btn:active{transform:scale(.9)}@media(max-width:360px){html body .header .hdr-pages{gap:0}html body .header .hdr-page-btn{width:31px;height:31px;font-size:1.04rem;border-radius:50%}html body .header .nav-right{gap:4px!important}}@media(max-width:320px){html body .header .brand-text{display:none!important}}html body .header .hdr-page-btn{color:var(--primary)!important;background:rgba(var(--primary-rgb,243,156,18),.1)!important;border:1px solid rgba(var(--primary-rgb,243,156,18),.2)!important;box-sizing:border-box}html body .header .hdr-page-btn:hover{color:var(--primary)!important;background:rgba(var(--primary-rgb,243,156,18),.16)!important;border-color:rgba(var(--primary-rgb,243,156,18),.3)!important}html body .header .hdr-page-btn[aria-current=page]{background:rgba(var(--primary-rgb,243,156,18),.22)!important;border-color:rgba(var(--primary-rgb,243,156,18),.4)!important}
+
+/* header name grows with the room the header has: Pabitra -> Pabitra School -> Pabitra Boarding School -> Pabitra Secondary Boarding School */
+html body .header .brand-text strong em{display:none;font-style:normal;font-weight:inherit}
+html body .header .nav-left{container-type:inline-size;container-name:hdrname}
+@container hdrname (min-width:225px){html body .header .brand-text strong em.bn-sch{display:inline}}
+@container hdrname (min-width:275px){html body .header .brand-text strong em.bn-brd{display:inline}}
+@container hdrname (min-width:400px){html body .header .brand-text strong em.bn-sec{display:inline}}
+/* older browsers without container queries: same steps by screen width */
+@supports not (container-type:inline-size){
+@media(min-width:340px){html body .header .brand-text strong em.bn-sch{display:inline}}
+@media(min-width:380px){html body .header .brand-text strong em.bn-brd{display:inline}}
+@media(min-width:480px){html body .header .brand-text strong em.bn-sec{display:inline}}
+}
+
+/* header school name: placeholder only on a first visit, before the name arrives from the database */
+.brand-text strong[data-si-brand]:empty:not([data-si-done])::before{content:"\00a0";display:inline-block;min-width:9ch;border-radius:8px;background:linear-gradient(90deg,rgba(148,163,184,.16),rgba(148,163,184,.34),rgba(148,163,184,.16));background-size:200% 100%;animation:siShimmer 1.2s linear infinite}
+html.si-failed .brand-text strong[data-si-brand]:empty{display:none}
+@keyframes siShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* header school name: theme primary colour + Fraunces (already loaded on every page) */
+html body .header .brand-text strong{font-family:"Fraunces",Georgia,"Times New Roman",serif!important;font-optical-sizing:auto;font-weight:700!important;letter-spacing:-.012em!important;line-height:1.15!important;color:var(--primary)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* active page icon: quick colour change */
+html body .header .hdr-page-btn{transition:background-color .09s ease,border-color .09s ease,color .09s ease,transform .15s ease!important}
+
+/* no shadow under the header, also while scrolling */
+html body .header.header,html body .header.header.is-scrolled,html body .header.header.scrolled{box-shadow:none!important}
+@media (max-width:767px){html body .header .hdr-pages{display:none!important}}
+html body .header .hdr-loc{display:none}
+
+/* ===== desktop header look (same as the shared header): page-button capsule at 768px+, place name at 1100px+ ===== */
+/* big screens: the page buttons live in the header as a slim glass capsule (phones use the bottom bar instead) */
+@media (min-width:768px){
+html body .header.header .hdr-pages{gap:2px;margin-right:10px;padding:3px;border-radius:999px;background:rgba(var(--primary-rgb,243,156,18),.07);border:1px solid rgba(var(--primary-rgb,243,156,18),.16)}
+html body .header.header .hdr-page-btn{width:auto;height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;border-radius:999px;text-decoration:none;color:rgba(30,30,40,.58);border:1px solid transparent;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+html body .header.header .hdr-page-btn svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+html body .header.header .hdr-page-btn::after{content:attr(aria-label);font:600 .86rem "Plus Jakarta Sans",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:inherit}
+html body .header.header .hdr-page-btn:hover{color:var(--primary-dark,#d68910)}
+html body .header.header .hdr-page-btn[aria-current=page]{color:var(--primary-dark,#d68910);background:rgba(255,255,255,.95);border-color:#fff;box-shadow:0 2px 8px rgba(15,18,32,.1),inset 0 1px 0 #fff}
+html.dark body .header.header .hdr-pages,body.dark .header.header .hdr-pages{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+html.dark body .header.header .hdr-page-btn,body.dark .header.header .hdr-page-btn{color:rgba(255,255,255,.65)}
+html.dark body .header.header .hdr-page-btn[aria-current=page],body.dark .header.header .hdr-page-btn[aria-current=page]{color:var(--primary-light,#f5b041);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.2);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+}
+/* very wide headers: the school's place name beside the brand */
+html body .header.header .hdr-loc{display:none}
+@media (min-width:1100px){
+html body .header.header .hdr-loc{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:6px 12px 6px 10px;border-radius:999px;font:600 .8rem/1 "Plus Jakarta Sans",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--primary-dark,#d68910);background:rgba(var(--primary-rgb,243,156,18),.1);border:1px solid rgba(var(--primary-rgb,243,156,18),.2);white-space:nowrap}
+html body .header.header .hdr-loc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}
+
+/* phones: profile menu opens upward from the bottom-left, above the round profile button beside the tab bar */
+@media (max-width:767px){
+  html body .psbs-pc-moved{position:fixed!important;left:12px!important;bottom:84px!important;top:auto!important;right:auto!important;width:0!important;height:0!important;margin:0!important;padding:0!important;z-index:90}
+  html body .psbs-pc-moved .profile-btn{display:none!important}
+  html body .psbs-pc-moved .profile-dropdown{position:absolute!important;left:0!important;right:auto!important;top:auto!important;bottom:0!important;transform-origin:bottom left!important}
+}
+
+/* profile menu open: no scrolling or swiping anywhere, the menu included (a slide just closes it) */
+html.psbs-menu-open body>*,html.psbs-menu-open .profile-dropdown{touch-action:none!important}
+
+/* header logo: no ring around it */
+html body .header .logo{box-shadow:none!important;border:0!important;outline:0!important}
+
+/* profile menu avatar: simple person outline (theme colour, like the Today icon) when there is no photo; glossy glass border instead of a ring */
+html body .dropdown-avatar{position:relative;box-shadow:0 4px 14px rgba(15,18,32,.12)}
+html body .dropdown-avatar::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);box-sizing:border-box;pointer-events:none}
+html body .dropdown-avatar[style*="icon-512"]{background:rgba(var(--primary-rgb,243,156,18),.1)!important;color:var(--primary,#f39c12);font-size:0}
+html body .dropdown-avatar[style*="icon-512"]::before{content:"";width:26px;height:26px;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6'/%3E%3C/svg%3E") center/contain no-repeat}
+html.dark body .dropdown-avatar::after,body.dark .dropdown-avatar::after{border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html.dark body .dropdown-avatar,body.dark .dropdown-avatar{box-shadow:0 4px 14px rgba(0,0,0,.4)}
+
+/* profile menu: the Viewer/role tag sits beside the name; it drops below only when the name is too long for both */
+html body .profile-dropdown .dropdown-user-meta{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;column-gap:8px;row-gap:3px;min-width:0}
+html body .profile-dropdown .dropdown-user-meta .name-row{flex:0 1 auto;min-width:0;max-width:100%}
+html body .profile-dropdown .dropdown-user-meta .name-row h4{min-width:0}
+html body .profile-dropdown .dropdown-user-meta .dd-viewer-tag{margin-top:0!important;flex:0 0 auto}
+
+/* ===== search: nicer bar and result cards (looks only; the open/close animation is untouched) ===== */
+html body #searchOverlay#searchOverlay#searchOverlay .search-input-wrap{background:linear-gradient(180deg,rgba(var(--primary-rgb),.08),transparent 90%),var(--surface-solid)!important;border:1px solid rgba(var(--primary-rgb),.18)!important;box-shadow:0 24px 48px -26px rgba(15,23,42,.5),inset 0 1px 0 rgba(255,255,255,.85)!important}
+html body #searchOverlay#searchOverlay#searchOverlay .search-input-wrap input{border-color:rgba(var(--primary-rgb),.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(15,23,42,.05)!important}
+html body #searchOverlay#searchOverlay#searchOverlay .search-input-wrap input:focus{border-color:rgba(var(--primary-rgb),.5)!important;box-shadow:0 0 0 4px rgba(var(--primary-rgb),.13),inset 0 1px 0 rgba(255,255,255,.9)!important}
+html body #searchOverlay#searchOverlay#searchOverlay .search-results{padding:10px!important;border-radius:28px!important;border:1px solid rgba(var(--primary-rgb),.16)!important;background:linear-gradient(180deg,rgba(var(--primary-rgb),.1),transparent 130px),var(--surface-solid)!important;box-shadow:0 34px 70px -30px rgba(15,23,42,.55),inset 0 1px 0 rgba(255,255,255,.9)!important}
+html body #searchOverlay .search-group-title{padding:10px 12px 8px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+html body #searchOverlay .search-result-item{position:relative;gap:13px;margin:0 0 8px;padding:12px 12px 12px 12px;border:1px solid rgba(var(--primary-rgb),.1);border-radius:20px;background:linear-gradient(135deg,rgba(var(--primary-rgb),.05),transparent 70%),var(--surface-solid);box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 22px -18px rgba(15,23,42,.35)}
+html body #searchOverlay .search-result-item:last-child{margin-bottom:0}
+html body #searchOverlay .search-result-item+.search-result-item:before{display:none}
+html body #searchOverlay .search-result-item:hover{border-color:rgba(var(--primary-rgb),.28);background:linear-gradient(135deg,rgba(var(--primary-rgb),.1),transparent 75%),var(--surface-solid);transform:none}
+html body #searchOverlay .search-result-item:active{background:rgba(var(--primary-rgb),.12);transform:scale(.985)}
+html body #searchOverlay .search-result-item .sri-icon{flex:0 0 46px;width:46px;height:46px;border-radius:50%;font-size:1.3rem;color:var(--primary);background:linear-gradient(145deg,rgba(var(--primary-rgb),.24),rgba(var(--primary-rgb),.07));border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 10px 18px -12px rgba(var(--primary-rgb),.8)}
+html body #searchOverlay .search-result-item .sri-text h4{font-size:.96rem;font-weight:750;letter-spacing:-.005em}
+html body #searchOverlay .search-result-item .sri-text p{margin-top:3px;font-size:.78rem;line-height:1.4;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #searchOverlay .search-result-item:after{display:grid;place-items:center;width:28px;height:28px;margin-left:0;border-radius:50%;font-size:1rem;color:var(--primary);opacity:1;background:rgba(var(--primary-rgb),.1);border:1px solid rgba(var(--primary-rgb),.14)}
+html body #searchOverlay .search-empty{display:flex;flex-direction:column;align-items:center;gap:12px;margin:4px;padding:36px 18px;border-radius:22px;font-size:.92rem;font-weight:600;line-height:1.4}
+html body #searchOverlay .search-empty>i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-size:1.5rem;color:var(--primary);background:linear-gradient(145deg,rgba(var(--primary-rgb),.22),rgba(var(--primary-rgb),.06));border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 22px -14px rgba(var(--primary-rgb),.8)}
+html body.dark #searchOverlay#searchOverlay#searchOverlay .search-input-wrap{background:linear-gradient(180deg,rgba(var(--primary-rgb),.12),transparent 90%),#1e293b!important;border-color:rgba(255,255,255,.1)!important;box-shadow:0 24px 48px -26px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body.dark #searchOverlay#searchOverlay#searchOverlay .search-input-wrap input{box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important}
+html body.dark #searchOverlay#searchOverlay#searchOverlay .search-results{background:linear-gradient(180deg,rgba(var(--primary-rgb),.14),transparent 130px),#1e293b!important;border-color:rgba(255,255,255,.1)!important;box-shadow:0 34px 70px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body.dark #searchOverlay .search-result-item{background:linear-gradient(135deg,rgba(var(--primary-rgb),.1),transparent 70%),rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);box-shadow:none}
+html body.dark #searchOverlay .search-result-item .sri-icon,html body.dark #searchOverlay .search-empty>i{border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html body .profile-dropdown .dropdown-user-meta .name-row .edit-name-icon{flex:0 0 20px}
+html body #searchOverlay .search-result-item .sri-text h4{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* profile menu: Email / Phone rows are hidden (with their divider) when the school has not set them */
+html body .profile-dropdown .dropdown-item.si-hide{display:none!important}
+html body .profile-dropdown .dd-contact:not(:has(.dropdown-item:not(.si-hide))){display:none!important}

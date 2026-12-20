@@ -1,0 +1,40 @@
+/* =====================================================================
+   Desktop layout (900px and wider) - loaded last on the public pages and the admin dashboard.
+   Phones and small tablets are not touched.
+   - the pages are a little slimmer left to right (one shared width, so no row sticks out past the others)
+   - card rows share the full row evenly instead of leaving an empty gap on the right
+   ===================================================================== */
+@media (min-width:900px){
+  :root{--psbs-dw:1040px}
+
+  /* ---- public pages: one content width for hero, quick cards and every section ---- */
+  html body section.section,
+  html body .quick-wrap{max-width:var(--psbs-dw)!important;width:calc(100% - 96px)!important}
+  html body #hero .hero-inner{max-width:var(--psbs-dw)!important}
+  html body .gx-more,
+  html body #gallery.gx{width:min(var(--psbs-dw),calc(100% - 96px));margin-inline:auto}
+  /* the six quick cards (Academics ... Admin) share the row equally */
+  html body .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+
+  /* ---- admin dashboard ---- */
+  html body .admin-content{max-width:1160px}
+  /* the section tiles fill the row; the two summary cards sit side by side */
+  html body #quickCards.quick-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  html body #view-overview .ov-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+  /* the info pills in the welcome card keep their own width (no stretching to the end of the card) */
+  html body #view-overview .hero-admin.hero-v3 .hero-foot{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;grid-template-columns:none!important}
+  html body #view-overview .hero-admin.hero-v3 .hero-foot .pill{flex:0 0 auto!important;width:auto!important;max-width:100%;grid-column:auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
+/* "Public website" card beside "Content at a glance" (all screen sizes) */
+html body #view-overview .ov-links{display:grid;gap:8px;margin-top:6px}
+html body #view-overview .ov-links a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;color:inherit;font-weight:700;font-size:.9rem;background:rgba(var(--primary-rgb,243,156,18),.07);border:1px solid rgba(var(--primary-rgb,243,156,18),.14);transition:transform .18s ease,background .18s ease}
+html body #view-overview .ov-links a:hover{transform:translateY(-1px);background:rgba(var(--primary-rgb,243,156,18),.12)}
+html body #view-overview .ov-links a>span{flex:1;min-width:0}
+html body #view-overview .ov-links a>i:first-child{font-size:1.15rem;color:var(--primary,#f39c12)}
+html body #view-overview .ov-links a>i:last-child{opacity:.55}
+
+/* Calendar: on phones "Today" lives in the round button beside the tab bar; big screens have no tab bar, so the card keeps its Today button there */
+@media (min-width:768px){
+  html body .action-row[hidden]{display:flex!important}
+}

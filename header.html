@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Header</title>
+<meta name="robots" content="noindex" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" crossorigin onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" /></noscript>
+<link rel="stylesheet" href="assets/css/index-site-styles.css">
+<link rel="stylesheet" href="assets/shared/psbs-shared-polish.css">
+<link rel="stylesheet" href="assets/shared/psbs-nav-unify.css">
+<link rel="stylesheet" href="assets/css/index-extras.css">
+<link rel="stylesheet" href="assets/shared/menu-perf.css">
+<style>
+  /* The one shared header. It lives in index.html above the sliding pages, so it never moves sideways.
+     It is a live copy of the visible page's own header; taps are passed to that page's real buttons. */
+  html,body{margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important;height:100%!important;min-height:0!important;animation:none!important;opacity:1!important}
+  html body .header{transform:none!important;transition:box-shadow .3s ease,background .3s ease!important}
+  html body .header .profile-dropdown{display:none!important}
+  html body .header *{-webkit-user-select:none;user-select:none}
+  html, body, .header{touch-action:none}
+</style>
+<script>
+(function(){
+  try{
+    var d=false, p=localStorage.getItem('psbs_theme_preset')||'gold';
+    document.documentElement.className='';
+    var apply=function(){ if(!document.body) return; document.body.classList.toggle('dark',d); if(p&&p!=='default') document.body.classList.add('theme-'+p); };
+    if(document.body) apply(); else document.addEventListener('DOMContentLoaded',apply);
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="assets/shared/no-scrollbar.css">
+<link rel="stylesheet" href="assets/shared/psbs-header.css?v=158">
+<style>
+  /* performance: the frame has nothing behind it to blur, so a blur only costs GPU time while the header slides. Solid colour instead. */
+  html body .header{background:var(--surface-solid,#fff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important;will-change:auto}
+  html body .header *{transition-property:color,background-color,opacity!important}
+</style>
+<link rel="stylesheet" href="assets/shared/psbs-perf.css">
+<style>html body .header.header{background:color-mix(in srgb,var(--surface-solid,#fff) 86%,transparent)!important}</style>
+<style>@media (min-width:1000px){html body .header.header{background:var(--surface-solid,#fff)!important}}</style>
+<style>@media (min-width:768px){html body .header .nav-left .logo{display:block!important}html body .header .nav-left .brand-text{display:block!important}html body .header .hdr-pages{display:flex!important}}</style>
+<style>
+/* big screens: the page buttons live in the header as a slim glass capsule (phones use the bottom bar instead) */
+@media (min-width:768px){
+html body .header .hdr-pages{gap:2px;margin-right:10px;padding:3px;border-radius:999px;background:rgba(var(--primary-rgb,243,156,18),.07);border:1px solid rgba(var(--primary-rgb,243,156,18),.16)}
+html body .header .hdr-page-btn{width:auto;height:34px;display:flex;align-items:center;gap:7px;padding:0 16px;border-radius:999px;text-decoration:none;color:rgba(30,30,40,.58);border:1px solid transparent;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+html body .header .hdr-page-btn svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+html body .header .hdr-page-btn::after{content:attr(aria-label);font:600 .86rem "Plus Jakarta Sans",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;color:inherit}
+html body .header .hdr-page-btn:hover{color:var(--primary-dark,#d68910)}
+html body .header .hdr-page-btn[aria-current=page]{color:var(--primary-dark,#d68910);background:rgba(255,255,255,.95);border-color:#fff;box-shadow:0 2px 8px rgba(15,18,32,.1),inset 0 1px 0 #fff}
+html.dark body .header .hdr-pages,body.dark .header .hdr-pages{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+html.dark body .header .hdr-page-btn,body.dark .header .hdr-page-btn{color:rgba(255,255,255,.65)}
+html.dark body .header .hdr-page-btn[aria-current=page],body.dark .header .hdr-page-btn[aria-current=page]{color:var(--primary-light,#f5b041);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.2);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+}
+/* very wide headers: the school's place name beside the brand */
+html body .header .hdr-loc{display:none}
+@media (min-width:1100px){
+html body .header .hdr-loc{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:6px 12px 6px 10px;border-radius:999px;font:600 .8rem/1 "Plus Jakarta Sans",Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--primary-dark,#d68910);background:rgba(var(--primary-rgb,243,156,18),.1);border:1px solid rgba(var(--primary-rgb,243,156,18),.2);white-space:nowrap}
+html body .header .hdr-loc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}
+</style>
+<style>@media (max-width:767px){html body .header .hdr-pages{display:none!important}}html body #dragTrail,html body .drag-trail{display:none!important}</style>
+</head>
+<body>
+<header class="header" role="banner"></header>
+<script>
+(function(){
+  var shell=null; try{ shell=window.parent.PSBS_SHELL; }catch(e){}
+  var hdr=document.querySelector('.header'), last='';
+  window.PSBS_hdrSet=function(html){ if(html===last) return; last=html; hdr.innerHTML=html; };
+  window.PSBS_applyTheme=function(s){
+    var parts=s.split('|'), dark=parts[0]==='dark', th=(parts[1]||'').split(' ').filter(Boolean), b=document.body;
+    b.classList.toggle('dark',dark);
+    (b.className.match(/\btheme-[\w-]+/g)||[]).forEach(function(c){ if(th.indexOf(c)<0) b.classList.remove(c); });
+    th.forEach(function(c){ b.classList.add(c); });
+  };
+  function pathOf(el){ var p=[]; while(el&&el!==hdr){ var par=el.parentElement; p.unshift([].indexOf.call(par.children,el)); el=par; } return p; }
+  /* taps -> the visible page's real button */
+  hdr.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('button,a,[role="button"],[tabindex]');
+    if(!el||!hdr.contains(el)||!shell) return;
+    e.preventDefault(); e.stopPropagation();
+    shell.hclick(pathOf(el));
+  },true);
+  /* anything that is not the profile button closes the profile menu, like a tap outside it on the page */
+  document.addEventListener('pointerdown',function(e){ if(shell&&!(e.target.closest&&e.target.closest('#headerProfileBtn'))) shell.hclose(); },true);
+  /* a sideways drag that starts on the header still changes the page */
+  var t=null;
+  function pt(e){ return e.touches&&e.touches[0]?e.touches[0]:(e.changedTouches&&e.changedTouches[0])||e; }
+  document.addEventListener('touchstart',function(e){ var p=pt(e); t={x:p.clientX,y:p.clientY,on:false}; },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!t||!shell) return; var p=pt(e), dx=p.clientX-t.x, dy=p.clientY-t.y;
+    if(!t.on){ if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2){ t.on=true; shell.hdrag('start',t.x); } else return; }
+    shell.hdrag('move',p.clientX);
+  },{passive:true});
+  function end(e){ if(t&&t.on&&shell){ shell.hdrag('end',pt(e).clientX); } t=null; }
+  document.addEventListener('touchend',end,{passive:true});
+  document.addEventListener('touchcancel',end,{passive:true});
+  if(shell&&shell.hdrReady) shell.hdrReady();
+})();
+</script>
+<script>document.addEventListener("contextmenu",function(e){ if(e.target.closest&&e.target.closest("a")) e.preventDefault(); },true);</script>
+</body>
+</html>

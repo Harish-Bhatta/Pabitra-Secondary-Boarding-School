@@ -1,0 +1,135 @@
+/* =====================================================================
+   Admin Studio polish - loaded LAST on admin-dashboard.html.
+   Only adds to the existing design (same gold theme, same tokens); nothing here changes behaviour.
+   Goals: calmer depth, one consistent radius/shadow scale, clearer hierarchy (serif headings),
+   friendlier controls, better focus + dark mode.
+   ===================================================================== */
+:root{
+  --ap-r-card:22px; --ap-r-ctl:14px;
+  --ap-ring:rgba(var(--primary-rgb,243,156,18),.16);
+  --ap-line:rgba(var(--primary-rgb,243,156,18),.14);
+  --ap-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 30px -22px rgba(15,23,42,.35);
+  --ap-shadow-up:0 2px 4px rgba(15,23,42,.05),0 22px 38px -24px rgba(15,23,42,.45);
+  --ap-ease:cubic-bezier(.22,1,.36,1);
+}
+::selection{background:rgba(var(--primary-rgb,243,156,18),.26)}
+
+/* ---------- panels + headings ---------- */
+html body .admin-content .panel,
+html body .admin-content .stat{
+  border-radius:var(--ap-r-card);border:1px solid var(--ap-line);
+  background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 120px),var(--card-bg,var(--surface-solid));
+  box-shadow:var(--ap-shadow),inset 0 1px 0 rgba(255,255,255,.8)}
+html body .admin-content .section-head h2{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;font-weight:700;letter-spacing:-.015em}
+/* small gold dot before every section eyebrow */
+html body #view-collection .eyebrow,html body #view-pending .eyebrow,html body #view-admins .eyebrow{display:inline-flex;align-items:center;gap:8px}
+html body #view-collection .eyebrow:before,html body #view-pending .eyebrow:before,html body #view-admins .eyebrow:before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--primary-gradient);box-shadow:0 0 0 3px var(--ap-ring)}
+
+/* ---------- Overview quick-action cards ---------- */
+html body #quickCards{gap:12px}
+html body .quick-card{
+  padding:16px 10px 14px;border-radius:var(--ap-r-card);
+  border:1px solid rgba(var(--qc,var(--primary-rgb)),.2);
+  background:linear-gradient(165deg,rgba(var(--qc,var(--primary-rgb)),.12),rgba(var(--qc,var(--primary-rgb)),.02) 62%),var(--surface-solid);
+  box-shadow:var(--ap-shadow);
+  transition:transform .4s var(--ap-ease),box-shadow .35s ease,border-color .3s ease}
+html body .quick-card:hover{transform:translateY(-4px);border-color:rgba(var(--qc,var(--primary-rgb)),.45);
+  box-shadow:0 22px 36px -22px rgba(var(--qc,var(--primary-rgb)),.75),0 2px 4px rgba(15,23,42,.05)}
+html body .quick-card:active{transform:scale(.965)}
+html body .quick-card .qc-icon{box-shadow:0 12px 20px -12px rgba(var(--qc,var(--primary-rgb)),.9),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .45s var(--ap-ease)}
+html body .quick-card:hover .qc-icon{transform:translateY(-2px) scale(1.08) rotate(-4deg)}
+html body .quick-card .qc-title{letter-spacing:-.005em}
+html body .quick-card .qc-count{font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- toolbar + search ---------- */
+html body #view-collection .search-wrap input,
+html body .admin-content .toolbar input[type=search]{
+  border:1.5px solid var(--ap-line);background:var(--surface-solid);box-shadow:inset 0 1px 2px rgba(15,23,42,.04);
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+html body #view-collection .search-wrap input:focus,
+html body .admin-content .toolbar input[type=search]:focus{
+  outline:none;border-color:rgba(var(--primary-rgb,243,156,18),.6);box-shadow:0 0 0 4px var(--ap-ring),inset 0 1px 2px rgba(15,23,42,.03)}
+
+/* ---------- buttons ---------- */
+html body .admin-content .btn,html body #editor .btn,html body #viewer .btn{
+  border-radius:var(--ap-r-ctl);font-weight:650;letter-spacing:.005em;
+  transition:transform .22s var(--ap-ease),box-shadow .25s ease,background .2s ease,border-color .2s ease,color .2s ease}
+html body .admin-content .btn:hover,html body #editor .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(15,23,42,.5)}
+html body .admin-content .btn:active,html body #editor .btn:active,html body #viewer .btn:active{transform:scale(.97);box-shadow:none}
+html body .btn.primary{position:relative;overflow:hidden;box-shadow:0 12px 22px -14px rgba(var(--primary-rgb,243,156,18),.9),inset 0 1px 0 rgba(255,255,255,.35)}
+html body .btn.primary:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);transform:translateX(-120%);transition:transform .7s var(--ap-ease);pointer-events:none}
+html body .btn.primary:hover:after{transform:translateX(120%)}
+html body .btn.danger{color:#dc2626;border-color:rgba(220,38,38,.28);background:rgba(220,38,38,.05)}
+html body .btn.danger:hover{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.5);box-shadow:0 10px 22px -14px rgba(220,38,38,.6)}
+html body .btn[disabled],html body .btn.busy{opacity:.6;pointer-events:none;transform:none}
+
+/* ---------- record cards ---------- */
+html body .record-card{
+  border-radius:var(--ap-r-card);border:1px solid var(--ap-line);box-shadow:var(--ap-shadow);overflow:hidden;
+  background:linear-gradient(135deg,rgba(var(--primary-rgb,243,156,18),.05),transparent 55%),var(--surface-solid);
+  transition:transform .3s var(--ap-ease),box-shadow .25s ease,border-color .25s ease}
+html body .record-card:hover{transform:translateY(-2px);border-color:rgba(var(--primary-rgb,243,156,18),.38);box-shadow:var(--ap-shadow-up)}
+html body .record-card .record-thumb{border-radius:16px;box-shadow:0 8px 16px -10px rgba(15,23,42,.55),inset 0 0 0 1px rgba(15,23,42,.06)}
+html body .record-card .record-thumb img{transition:transform .5s var(--ap-ease)}
+html body .record-card:hover .record-thumb img{transform:scale(1.07)}
+html body .record-card .record-info b{font-weight:750;letter-spacing:-.005em;line-height:1.3}
+html body .record-card .record-info p{color:var(--text-light);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .record-card .record-meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+html body .tag{padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.01em;
+  background:rgba(var(--primary-rgb,243,156,18),.09);color:var(--primary-dark,#d68910);border:1px solid rgba(var(--primary-rgb,243,156,18),.16)}
+/* compact action buttons inside cards */
+html body .record-card .record-actions .btn,html body #pendingList .record-actions .btn{min-height:38px;padding:7px 14px;font-size:13.5px;border-radius:12px}
+
+/* ---------- pills ---------- */
+html body .role-pill,html body .you-tag,html body .status-pill{padding:3px 11px;font-size:11.5px;border:1px solid transparent}
+html body .role-pill{border-color:rgba(var(--primary-rgb,243,156,18),.22)}
+html body .status-pill{border-color:rgba(220,38,38,.22)}
+
+/* ---------- empty state ---------- */
+html body .admin-content .panel.empty{text-align:center;padding:42px 20px;border:1.5px dashed rgba(var(--primary-rgb,243,156,18),.3);background:rgba(var(--primary-rgb,243,156,18),.04);box-shadow:none}
+html body .admin-content .panel.empty i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 12px;border-radius:22px;font-size:1.9rem;color:var(--primary);
+  background:linear-gradient(145deg,rgba(var(--primary-rgb,243,156,18),.22),rgba(var(--primary-rgb,243,156,18),.06))}
+
+/* ---------- editor / viewer sheets + form fields ---------- */
+html body #editor .editor-sheet,html body #viewer .editor-sheet{box-shadow:-24px 0 60px -30px rgba(15,23,42,.45)}
+html body #editor .editor-top{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--surface-solid) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--ap-line)}
+html body #editor .form-field label{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--text)}
+html body #editor .form-field :is(input,select,textarea){
+  border:1.5px solid var(--ap-line);border-radius:var(--ap-r-ctl);background:var(--surface-solid);color:var(--text);
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+html body #editor .form-field :is(input,select,textarea):hover{border-color:rgba(var(--primary-rgb,243,156,18),.34)}
+html body #editor .form-field :is(input,select,textarea):focus{outline:none;border-color:rgba(var(--primary-rgb,243,156,18),.65);box-shadow:0 0 0 4px var(--ap-ring)}
+html body #editor .form-field .hint{font-size:12px;line-height:1.45}
+html body #editor .form-group-title{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-dark,#d68910)}
+html body #editor .form-group-title:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ap-line),transparent)}
+html body #editor .form-actions{position:sticky;bottom:0;z-index:3;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--surface-solid) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-top:1px solid var(--ap-line)}
+
+/* ---------- modals, dialogs, toast ---------- */
+html body .modal-card,html body .dlg-card{border-radius:26px;border:1px solid var(--ap-line);box-shadow:0 30px 70px -30px rgba(15,23,42,.6),0 2px 6px rgba(15,23,42,.06)}
+html body .modal-header h2{font-family:"Fraunces",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+html body .toast{border-radius:18px;box-shadow:0 22px 44px -22px rgba(15,23,42,.55),0 2px 6px rgba(15,23,42,.08);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+html body .notice{border-radius:16px;box-shadow:0 8px 18px -16px rgba(15,23,42,.4)}
+
+/* ---------- slim scrollbars ---------- */
+html body #editor .editor-body,html body .modal-card{scrollbar-width:thin;scrollbar-color:rgba(var(--primary-rgb,243,156,18),.5) transparent}
+
+/* ---------- dark mode ---------- */
+html body.dark .admin-content .panel,html body.dark .admin-content .stat{
+  border-color:rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 120px),var(--card-bg,rgba(255,255,255,.04));
+  box-shadow:0 18px 36px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
+html body.dark .quick-card{border-color:rgba(var(--qc,var(--primary-rgb)),.28);
+  background:linear-gradient(165deg,rgba(var(--qc,var(--primary-rgb)),.2),rgba(var(--qc,var(--primary-rgb)),.03) 62%),rgba(255,255,255,.04);box-shadow:0 18px 34px -24px rgba(0,0,0,.9)}
+html body.dark .record-card{border-color:rgba(255,255,255,.09);
+  background:linear-gradient(135deg,rgba(var(--primary-rgb,243,156,18),.1),transparent 55%),rgba(255,255,255,.04);box-shadow:0 18px 34px -26px rgba(0,0,0,.9)}
+html body.dark .record-card:hover{border-color:rgba(var(--primary-rgb,243,156,18),.5)}
+html body.dark .tag{background:rgba(var(--primary-rgb,243,156,18),.16);border-color:rgba(var(--primary-rgb,243,156,18),.28);color:var(--primary-light,#f5b041)}
+html body.dark #view-collection .search-wrap input,
+html body.dark #editor .form-field :is(input,select,textarea){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+html body.dark #editor .editor-top,html body.dark #editor .form-actions{background:rgba(15,23,42,.78);border-color:rgba(255,255,255,.08)}
+html body.dark .btn.danger{color:#f87171;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+
+@media (prefers-reduced-motion:reduce){
+  html body .quick-card,html body .quick-card .qc-icon,html body .record-card,html body .record-card .record-thumb img,html body .btn,html body .btn.primary:after{transition:none!important}
+  html body .quick-card:hover,html body .record-card:hover{transform:none}}

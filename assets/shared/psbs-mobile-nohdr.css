@@ -1,0 +1,20 @@
+/* PHONES (<768px): no top header bar. The logo and school name float at the top (drawn by index.html).
+   The page's header stays in the page only as an invisible anchor so the profile menu still opens;
+   --header-height keeps the page content clear of the floating logo. */
+@media (max-width:767px){
+  :root,html,body{--header-height:calc(env(safe-area-inset-top,0px) + 56px)!important}
+  html body .header.header{position:fixed!important;top:0!important;left:0!important;right:0!important;height:0!important;min-height:0!important;
+    padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;transform:none!important}
+  html body .header.header .navbar{height:0!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+  html body .header.header .nav-left,html body .header.header .hdr-pages{display:none!important}
+  html body .header.header .nav-right{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:12px!important;height:auto!important;padding:0!important;margin:0!important}
+  html body .header.header .profile-btn{opacity:0!important;pointer-events:none!important}
+}
+
+/* same distance from the floating name card to the first content on Home, Gallery and Calendar (phones) */
+@media (max-width:767px){
+  html body .gx-hero{padding-top:4px!important}
+  html body .gx-hero .gx-title{margin-top:0!important}
+  html body .app-container{padding-top:calc(var(--header-height) + 16px)!important}
+}
